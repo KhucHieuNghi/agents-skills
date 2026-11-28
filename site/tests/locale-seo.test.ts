@@ -135,8 +135,13 @@ describe("built bilingual search surface", () => {
       expect(home).toContain('id="enterprise-landing-page-setup"');
       expect(home).toContain("build-solution enterprise-landing-page");
       expect(home).toContain(
-        "codeload.github.com/KhucHieuNghi/agents-skills/tar.gz/160b3079a25342020b1ac2d154bdb83cfea40485",
+        "codeload.github.com/KhucHieuNghi/agents-skills/tar.gz/935805bb49aa6f5307a8ff21717adafe51b8bf10",
       );
+      expect(home).toContain("version=0.2.0");
+      expect(home).toContain(
+        "expected=62d2aafd5dd395e445de1e4fc6bb769490f92cc62556e8a3cfafcffc649c1e27",
+      );
+      expect(home).toContain("enterprise-landing-page-0.2.0-acceptance.md");
       expect(home).toContain("$enterprise-landing-page");
       expect(home).toContain("/enterprise-landing-page");
       for (const host of ["codex", "claude-code"] as const) {

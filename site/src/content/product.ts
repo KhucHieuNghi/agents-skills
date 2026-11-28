@@ -86,3 +86,9 @@ export function summarizeSolutions(solutions: Record<string, unknown>) {
     candidates: ids.filter((id) => solutionStatuses[id] === "candidate").length,
   };
 }
+export const enterpriseLandingPilot = {
+  version: "0.2.0",
+  sourceRevision: "935805bb49aa6f5307a8ff21717adafe51b8bf10",
+  releaseDigest:
+    "62d2aafd5dd395e445de1e4fc6bb769490f92cc62556e8a3cfafcffc649c1e27",
+};

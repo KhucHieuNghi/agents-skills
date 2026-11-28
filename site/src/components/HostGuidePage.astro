@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { metadata } from "../content/copy.js";
-import { productFacts } from "../content/product.js";
+import { enterpriseLandingPilot, productFacts } from "../content/product.js";
 import { routePair, type Locale } from "../lib/routes.js";
 
 interface Props { locale: Locale; host: "codex" | "claude-code" }
@@ -118,8 +118,8 @@ node dist/cli.js build-solution codebase-onboarding --output build/codebase-onbo
       <p><a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/guides/content-search-audit-install.md#kết-nối-openseo-tùy-chọn">{vi ? "Chưa có tài khoản OpenSEO? Xem cách bắt đầu" : "New to OpenSEO? See how to get started"}</a></p>
     </section>
     <section class="section-block" id="enterprise-landing-page" aria-labelledby="enterprise-landing-guide-title">
-      <h2 id="enterprise-landing-guide-title">Enterprise Landing Page</h2>
-      <p>{vi ? "Pilot 0.1.0 để dựng và rà soát landing page doanh nghiệp. Cài gói vào một project thử nghiệm, mở phiên mới, rồi gọi skill theo cú pháp bên dưới." : "Pilot 0.1.0 for building and reviewing business landing pages. Install it in a test project, open a new session, then invoke the skill with the syntax below."}</p>
+      <h2 id="enterprise-landing-guide-title">Enterprise Landing Page {enterpriseLandingPilot.version}</h2>
+      <p>{vi ? "Bản đánh giá để dựng và rà soát landing page doanh nghiệp. Cài gói vào một project thử nghiệm, mở phiên mới, rồi gọi skill theo cú pháp bên dưới." : "Evaluation candidate for building and reviewing business landing pages. Install it in a test project, open a new session, then invoke the skill with the syntax below."}</p>
       <div class="invocation-card"><span>{hostName}</span><code>{host === "codex" ? "$enterprise-landing-page" : "/enterprise-landing-page"}</code></div>
       <p><a href={routePair("home")[locale] + "#enterprise-landing-page-setup"}>{vi ? "Lệnh cài đặt và prompt mẫu" : "Installation commands and sample prompt"}</a></p>
     </section>

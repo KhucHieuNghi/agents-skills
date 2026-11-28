@@ -5,7 +5,7 @@ import { parse } from "yaml";
 import Base from "../layouts/Base.astro";
 import ContentAuditEvidence from "./ContentAuditEvidence.astro";
 import UpstreamRow from "./UpstreamRow.astro";
-import { summarizeSolutions } from "../content/product.js";
+import { enterpriseLandingPilot, summarizeSolutions } from "../content/product.js";
 import { metadata } from "../content/copy.js";
 import { securityUpstreamIds } from "../content/security.js";
 import { routePair, type Locale } from "../lib/routes.js";
@@ -45,7 +45,7 @@ const securityReview = "https://github.com/KhucHieuNghi/agents-skills/blob/main/
       <article class="catalog-solution" id="enterprise-landing-page">
         <div>
           <span class="catalog-number">04 / {vi ? "ỨNG VIÊN ĐÁNH GIÁ" : "EVALUATION CANDIDATE"}</span>
-          <h3>Enterprise Landing Page <span>0.1.0</span></h3>
+          <h3>Enterprise Landing Page <span>{enterpriseLandingPilot.version}</span></h3>
           <p>{vi ? "Thiết kế, dựng và rà soát landing page theo thương hiệu khách hàng. Một skill cho Codex và Claude Code, với trang preview và hồ sơ Markdown, JSON." : "Design, build and review a customer-branded landing page. One skill for Codex and Claude Code with a preview and Markdown and JSON handoff."}</p>
           <p>{vi ? "Chuyển thể hướng dẫn từ Frontend Design, Taste Skill, Hallmark, Copywriting và Impeccable." : "Adapts guidance from Frontend Design, Taste Skill, Hallmark, Copywriting and Impeccable."}</p>
         </div>

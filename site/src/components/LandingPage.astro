@@ -9,7 +9,7 @@ import EnterpriseLandingSetup from "./EnterpriseLandingSetup.astro";
 import PromptPicker from "./PromptPicker.astro";
 import WorkflowDiagram from "./WorkflowDiagram.astro";
 import { metadata } from "../content/copy.js";
-import { productFacts, summarizeSolutions } from "../content/product.js";
+import { enterpriseLandingPilot, productFacts, summarizeSolutions } from "../content/product.js";
 import { securityUpstreamCopy, securityUpstreamIds } from "../content/security.js";
 import { routePair, type Locale } from "../lib/routes.js";
 import "../styles/landing.css";
@@ -147,7 +147,7 @@ const securityUpstreams = securityUpstreamIds.map((id) => {
         </article>
         <article class="work-card" id="enterprise-landing-page">
           <div class="work-copy">
-            <span class="status-pill status-candidate">PILOT · 0.1.0</span>
+            <span class="status-pill status-candidate">{vi ? "BẢN ĐÁNH GIÁ" : "EVALUATION CANDIDATE"} · {enterpriseLandingPilot.version}</span>
             <h3>Enterprise Landing Page</h3>
             <p>{vi ? "Thiết kế và dựng landing page theo thương hiệu doanh nghiệp. Nhập brief bằng tiếng Việt hoặc tiếng Anh, nhận trang preview cùng hồ sơ Markdown và JSON để duyệt." : "Design and build a customer-branded landing page. Brief the skill in English or Vietnamese and get a preview with a Markdown and JSON handoff for review."}</p>
             <div class="work-links"><a class="work-link" href="#enterprise-landing-page-setup">{vi ? "Cài đặt và lấy prompt mẫu" : "Install and get a sample prompt"} <span aria-hidden="true">↗</span></a></div>

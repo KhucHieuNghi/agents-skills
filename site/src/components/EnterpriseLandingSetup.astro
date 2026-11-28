@@ -1,9 +1,11 @@
 ---
+import { enterpriseLandingPilot } from "../content/product.js";
 import type { Locale } from "../lib/routes.js";
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const vi = locale === "vi";
+const { version, sourceRevision, releaseDigest } = enterpriseLandingPilot;
 const setup = [
   "(",
   "  set -eu",
@@ -12,15 +14,16 @@ const setup = [
   '  source_dir="$pilot_root/source"',
   '  project="$pilot_root/project"',
   '  mkdir "$source_dir" "$project"',
-  '  curl -fLsS --retry 2 --output "$pilot_root/source.tar.gz" https://codeload.github.com/KhucHieuNghi/agents-skills/tar.gz/160b3079a25342020b1ac2d154bdb83cfea40485',
+  `  curl -fLsS --retry 2 --output "$pilot_root/source.tar.gz" https://codeload.github.com/KhucHieuNghi/agents-skills/tar.gz/${sourceRevision}`,
   '  tar -xzf "$pilot_root/source.tar.gz" -C "$source_dir" --strip-components=1',
   '  cd "$source_dir"',
   "  npm ci",
   "  npm run build",
   '  release="$pilot_root/release"',
   '  result="$(node dist/cli.js build-solution enterprise-landing-page --output "$release")"',
-  "  expected=8c30a1fb42e59e718104810d443a51736b4803e0cd834ada97debcd515694592",
-  "  node -e 'const r = JSON.parse(process.argv[1]); if (r.version !== \"0.1.0\" || r.digest !== process.argv[2]) throw new Error(\"Pilot release mismatch. Reload the setup guide.\")' \"$result\" \"$expected\"",
+  `  expected=${releaseDigest}`,
+  `  version=${version}`,
+  "  node -e 'const r = JSON.parse(process.argv[1]); if (r.version !== process.argv[3] || r.digest !== process.argv[2]) throw new Error(\"Pilot release mismatch. Reload the setup guide.\")' \"$result\" \"$expected\" \"$version\"",
   '  node dist/cli.js install-solution --release "$release" --digest "$expected" --project "$project" --target "$host"',
   '  printf "\\nProject: %s\\n" "$project"',
   ")",
@@ -32,11 +35,12 @@ const prompt = vi
 
 <section class="landing-pilot-setup" id="enterprise-landing-page-setup" aria-labelledby="enterprise-landing-setup-title">
   <h3 id="enterprise-landing-setup-title">{vi ? "Cài và chạy Enterprise Landing Page" : "Install and run Enterprise Landing Page"}</h3>
-  <p>{vi ? "Pilot 0.1.0 · Cần Node.js 22+, npm, curl, tar và Codex hoặc Claude Code. Các lệnh chạy trong terminal macOS, Linux hoặc WSL." : "Pilot 0.1.0 · Requires Node.js 22+, npm, curl, tar, and Codex or Claude Code. Run the commands in a macOS, Linux, or WSL terminal."}</p>
+  <p>{vi ? `Bản đánh giá ${version} · Cần Node.js 22+, npm, curl, tar và Codex hoặc Claude Code. Các lệnh chạy trong terminal macOS, Linux hoặc WSL.` : `Evaluation candidate ${version} · Requires Node.js 22+, npm, curl, tar, and Codex or Claude Code. Run the commands in a macOS, Linux, or WSL terminal.`}</p>
+  <p><a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/plans/enterprise-landing-page-0.2.0-acceptance.md">{vi ? "Kế hoạch đánh giá và tiêu chí nghiệm thu" : "Evaluation plan and acceptance criteria"}</a> · <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/guides/enterprise-landing-page.md#build-and-install">{vi ? "Cài bản 0.1.0" : "Install 0.1.0"}</a></p>
   <ol>
     <li>
       <h4>{vi ? "Cài vào thư mục thử nghiệm" : "Install in a test workspace"}</h4>
-      <p>{vi ? "Chạy cả khối lệnh. Với Claude Code, đổi " : "Run the full block. For Claude Code, change "}<code>host=codex</code>{vi ? " thành " : " to "}<code>host=claude-code</code>. {vi ? "Lệnh tải mã nguồn, build và xác minh gói 0.1.0 trước khi cài vào thư mục mới." : "The block downloads the source, builds and verifies version 0.1.0, then installs it into a fresh directory."}</p>
+      <p>{vi ? "Chạy cả khối lệnh. Với Claude Code, đổi " : "Run the full block. For Claude Code, change "}<code>host=codex</code>{vi ? " thành " : " to "}<code>host=claude-code</code>. {vi ? "Lệnh tải mã nguồn, build và xác minh gói trước khi cài vào thư mục mới." : "The block downloads the source, builds and verifies the package, then installs it into a fresh directory."}</p>
       <pre tabindex="0" aria-label={vi ? "Lệnh cài Enterprise Landing Page" : "Enterprise Landing Page installation commands"}><code>{setup}</code></pre>
     </li>
     <li>

@@ -1,8 +1,8 @@
 # Enterprise Landing Page 0.2.0 candidate evaluation
 
-The development candidate remains on an isolated branch. The public pilot
-continues to use 0.1.0. Keep the public installer on an immutable 0.1.0
-revision before merging any change to the version built from `main`.
+Version 0.2.0 is available for public evaluation. The two versions have
+separate, immutable source revisions. See the [acceptance plan](../plans/enterprise-landing-page-0.2.0-acceptance.md)
+for the evidence required before commercial use.
 
 ## Artifact identity
 
