@@ -36,5 +36,5 @@
 ## 4. Merge and deploy the evaluation candidate
 
 - [ ] Confirm the release fingerprint from the exact GitHub revision used in the installer. Install into separate clean Codex and Claude Code projects and verify their install locks. Keep the previous pilot's immutable source link available.
-- [ ] Run the site build, typecheck and browser checks. Merge the rollout into `main` and verify the pushed commit. Deploy the production build to the `nkskills-landing` Worker.
+- [ ] Run site typecheck and browser checks. Merge the rollout into `main` and verify the pushed commit. After tests, rebuild with production settings because site tests also write preview output to `site/dist`. Check canonical links and both sitemap files immediately before deploying to the `nkskills-landing` Worker.
 - [ ] Check the two live landing pages, catalogs and host guides. Verify the rendered installer revision, version and digest against the tested source. If a public install regresses, restore the verified 0.1.0 setup using its immutable source revision and confirm it live.
