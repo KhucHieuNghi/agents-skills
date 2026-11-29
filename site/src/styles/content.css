@@ -1,6 +1,8 @@
+/* Shared page patterns: breadcrumbs, page head, cards, lists, guides. */
+
 .content-page,
 .not-found {
-  padding-block: clamp(1.6rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem);
+  padding-block: var(--space-5) 0;
 }
 
 .breadcrumbs,
@@ -9,35 +11,40 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.85rem;
+  gap: var(--space-2) var(--space-3);
 }
 
 .breadcrumbs {
-  margin-bottom: clamp(1.05rem, 2.5vw, 1.7rem);
-  font-size: 0.84rem;
+  margin-bottom: var(--space-5);
   color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.breadcrumbs a {
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
 }
 
 .content-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: clamp(1.2rem, 3.5vw, 3rem);
-  align-items: start;
+  gap: var(--space-3);
 }
 
 .eyebrow {
-  margin: 0 0 0.55rem;
+  margin: 0 0 var(--space-2);
   color: var(--ink-soft);
-  font-size: 0.8rem;
-  font-weight: 750;
-  letter-spacing: 0.015em;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
 }
 
 .dot {
   display: inline-block;
-  width: 0.32rem;
-  height: 0.32rem;
-  margin-inline: 0.25rem;
+  width: 4px;
+  height: 4px;
+  margin-inline: var(--space-1);
   border-radius: 50%;
   background: currentColor;
   vertical-align: middle;
@@ -45,96 +52,108 @@
 
 .content-page h1,
 .not-found h1 {
-  max-width: 18ch;
-  margin: 0;
-  font-size: clamp(1.95rem, 3.5vw, 2.8rem);
-  font-weight: 610;
-  letter-spacing: -0.048em;
-  line-height: 1.07;
-  text-wrap: balance;
+  max-width: 18em;
 }
 
 .lead {
   max-width: 56ch;
-  margin: 0.95rem 0 1.15rem;
   color: var(--ink-soft);
-  font-size: clamp(1rem, 1.7vw, 1.13rem);
 }
 
+.content-hero .actions {
+  margin-top: var(--space-1);
+}
+
+/* Cards */
 .status-card,
 .invocation-card,
 .guide-notice,
 .component-card,
-.check-list {
+.check-list,
+.caution {
   min-width: 0;
-  padding: clamp(1rem, 2.1vw, 1.45rem);
+  padding: var(--space-3);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--paper);
 }
 
-.status-art {
-  display: block;
-  width: min(100%, 224px);
-  height: auto;
-  margin: 0 auto 1rem;
-  border-radius: 5px;
+.status-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
 }
 
 .status-card h2 {
-  margin: 0.55rem 0;
-  font-size: 1.16rem;
+  flex-basis: 100%;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
 }
 
 .status-card p,
 .guide-notice p,
 .component-card p,
 .section-block p {
-  margin: 0.5rem 0 0.65rem;
+  margin-top: var(--space-2);
   color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.status-card p {
+  flex-basis: 100%;
+  margin: 0;
 }
 
 .status-pill,
 .component-kind {
   display: inline-block;
-  padding: 0.16rem 0.45rem;
+  padding: 0 var(--space-2);
   border-radius: 4px;
   background: var(--blush);
-  color: var(--action);
-  font-size: 0.75rem;
-  font-weight: 750;
+  color: var(--ink);
+  font-size: var(--text-xs);
+  line-height: 1.5rem;
 }
 
 .text-link {
-  color: var(--action);
-  font-weight: 740;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
+/* Sections */
 .section-block {
-  margin-top: clamp(1.45rem, 4.2vw, 3.4rem);
-  padding-top: clamp(1.3rem, 3vw, 2.45rem);
-  border-top: 1px solid var(--line);
   min-width: 0;
+  margin-top: var(--space-6);
 }
 
 .section-block h2 {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.43rem, 3vw, 2.15rem);
-  font-weight: 650;
-  letter-spacing: -0.045em;
+  margin-bottom: var(--space-2);
 }
 
 .component-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: 1.1rem;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.component-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .component-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1rem;
+  font-weight: var(--weight-medium);
   overflow-wrap: anywhere;
+}
+
+.component-card .component-kind {
+  margin-top: auto;
 }
 
 .source-note {
@@ -143,61 +162,63 @@
 
 .two-column {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem 1.3rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
 }
 
 .guide-command {
-  grid-column: 1 / -1;
   min-width: 0;
 }
 
 .check-list {
-  margin-block: 0.8rem;
-  padding-inline-start: 2rem;
+  margin-block: var(--space-3) 0;
+  padding-inline-start: calc(var(--space-3) + 1.25rem);
+  font-size: var(--text-sm);
 }
 
 .check-list li + li {
-  margin-top: 0.3rem;
+  margin-top: var(--space-1);
 }
 
 .caution,
 .guide-notice {
-  padding: clamp(1rem, 2.4vw, 1.55rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
   background: var(--blush);
+  border-color: transparent;
 }
 
 .guide-notice {
-  margin-top: 1.1rem;
+  margin-top: var(--space-3);
 }
 
+/* Guides */
 .guide-index {
-  margin: 1.25rem 0;
-  padding-block: 0.75rem;
+  margin: var(--space-4) 0 0;
+  padding-block: var(--space-1);
   border-block: 1px solid var(--line);
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
 }
 
 .guide-index a {
   display: inline-flex;
   align-items: center;
-  min-height: 35px;
-  color: var(--action);
-  font-weight: 730;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.guide-index a:hover {
+  text-decoration: underline;
 }
 
 .guide-page pre {
   max-width: 100%;
-  margin: 0.6rem 0;
-  padding: 0.9rem 1rem;
+  margin: var(--space-2) 0;
+  padding: var(--space-3);
   overflow: auto;
   border-radius: var(--radius);
   background: var(--code-surface);
   color: var(--code-ink);
-  font: 0.83rem / 1.65 var(--font-code);
+  font: var(--text-xs) / 1.65 var(--font-code);
 }
 
 .guide-page code,
@@ -207,26 +228,22 @@
 
 .invocation-card span {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-1);
   color: var(--ink-soft);
-  font-size: 0.82rem;
-  font-weight: 750;
+  font-size: var(--text-xs);
 }
 
 .invocation-card code {
-  color: var(--action);
+  font-size: var(--text-sm);
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 760px) {
-  .content-hero,
-  .two-column {
+@media (max-width: 640px) {
+  .component-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 600px) {
-  .component-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.lead + .actions {
+  margin-top: var(--space-3);
 }

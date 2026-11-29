@@ -20,7 +20,38 @@
   --accent-soft: #f5f5f5;
   --accent-line: #ededed;
   --radius: 8px;
-  --page-width: 768px;
-  --shell-width: 1120px;
-  --wide-width: 728px;
+  --radius-lg: 12px;
+
+  /* Type scale (px): 12 14 16 20 28 36 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --weight-regular: 400;
+  --weight-medium: 450;
+  --weight-strong: 550;
+
+  /* Spacing scale (px): 4 8 16 24 40 64 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  /* One column for header, content and footer */
+  --shell-width: 760px;
+  --page-width: 760px;
+  --wide-width: 760px;
+  --gutter: 1.5rem;
+  --control-height: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 1rem;
+    --control-height: 2.75rem;
+  }
 }

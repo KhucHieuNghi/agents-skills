@@ -14,7 +14,6 @@ import PromptPicker from "./PromptPicker.astro";
 import WorkflowDiagram from "./WorkflowDiagram.astro";
 import { securityUpstreamCopy, securityUpstreamIds } from "../content/security.js";
 import "../styles/landing.css";
-import "../styles/landing-v2.css";
 
 interface Props { locale: Locale; preview?: boolean }
 const { locale, preview = false } = Astro.props;
@@ -113,18 +112,17 @@ const briefs = [
 
 <Base locale={locale} pageKind="home" title={copy.title}
   description={copy.description} alternatePath={alternatePath} preview={preview}>
-      <section class="studio-cover lp-wide" aria-labelledby="hero-title">
-        <div class="lp-hero">
-          <div class="studio-cover-copy lp-hero-copy">
+      <section class="container studio-cover" aria-labelledby="hero-title">
+        <div class="studio-cover-copy">
             <h1 id="hero-title">{copy.heading}</h1>
-            <div class="lp-actions">
-              <a class="button lp-button" href="#install">{vi ? "Cài đặt ngay" : "Install now"}</a>
-              <a class="button button-secondary lp-button" href={catalog}>{vi ? "Xem danh mục" : "Browse the catalog"}</a>
+            <p class="lead">{vi ? "Quy trình đóng gói cho Codex và Claude Code, có phiên bản, bằng chứng và hồ sơ bàn giao để đội bạn duyệt." : "Packaged workflows for Codex and Claude Code, with versions, evidence and a handoff your team can review."}</p>
+            <div class="actions">
+              <a class="button" href="#install">{vi ? "Cài đặt ngay" : "Install now"}</a>
+              <a class="button button-secondary" href={catalog}>{vi ? "Xem danh mục" : "Browse the catalog"}</a>
             </div>
-          </div>
         </div>
 
-        <div class="studio-start lp-start">
+        <div class="studio-start">
           <aside class="studio-recipe" aria-labelledby="studio-recipe-title">
             <fieldset class="studio-hosts">
               <legend class="studio-visually-hidden">{vi ? "Chọn môi trường AI" : "Choose an AI host"}</legend>
@@ -164,7 +162,7 @@ const briefs = [
         </div>
       </section>
 
-      <section class="studio-briefs lp-wide studio-section" id="briefs" aria-labelledby="studio-briefs-title">
+      <section class="container studio-briefs" id="briefs" aria-labelledby="studio-briefs-title">
         <div class="studio-section-intro">
           <h2 id="studio-briefs-title">Solution Skills</h2>
           <a class="studio-directory-link" href={catalog}>{vi ? "Xem toàn bộ danh mục" : "Browse the catalog"} <span aria-hidden="true">↗</span></a>
@@ -177,9 +175,10 @@ const briefs = [
                   <img src={`/brand/skills/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
                 </span>
                 <span class="studio-sample-heading">
-                  <span class="studio-sample-line"><span id={`studio-brief-${item.visual.kind}`} class="studio-sample-title">{item.name}</span><span class="studio-release">{item.release}</span></span>
+                  <span id={`studio-brief-${item.visual.kind}`} class="studio-sample-title">{item.name}</span>
                   <span class="studio-sample-meta">{item.title}</span>
                 </span>
+                <span class="studio-release">{item.release}</span>
               </summary>
               <div class="studio-dossier-content">
                 <div>
