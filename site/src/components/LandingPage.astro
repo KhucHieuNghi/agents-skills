@@ -113,6 +113,7 @@ const briefs = [
 <Base locale={locale} pageKind="home" title={copy.title}
   description={copy.description} alternatePath={alternatePath} preview={preview}>
       <section class="container studio-cover" aria-labelledby="hero-title">
+      <div class="studio-hero">
         <div class="studio-cover-copy">
             <h1 id="hero-title">{copy.heading}</h1>
             <div class="actions">
@@ -120,6 +121,8 @@ const briefs = [
               <a class="button button-secondary" href={catalog}>{vi ? "Xem danh mục" : "Browse the catalog"}</a>
             </div>
         </div>
+        <img class="studio-hero-art" src="/studio/3d/hero.webp" width="1600" height="1200" alt="" decoding="async" fetchpriority="high" />
+      </div>
 
         <div class="studio-start">
           <aside class="studio-recipe" aria-labelledby="studio-recipe-title">
@@ -170,7 +173,7 @@ const briefs = [
             <details class={`studio-dossier studio-dossier-${item.visual.kind}`} name="studio-brief">
               <summary aria-labelledby={`studio-brief-${item.visual.kind}`}>
                 <span class="studio-sample-image">
-                  <img src={`/brand/skills/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
+                  <img src={`/studio/3d/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
                 </span>
                 <span class="studio-sample-heading">
                   <span id={`studio-brief-${item.visual.kind}`} class="studio-sample-title">{item.name}</span>

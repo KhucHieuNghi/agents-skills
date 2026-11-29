@@ -247,3 +247,12 @@
 .lead + .actions {
   margin-top: var(--space-3);
 }
+
+.status-art {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius);
+  background: #eeeeee;
+  object-fit: contain;
+}
