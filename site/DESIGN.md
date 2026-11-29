@@ -1,8 +1,9 @@
 # Campaign site design record
 
 The canonical visual contract lives in [DESIGN.md](../DESIGN.md). The site
-uses a shared shell, Inter, white surfaces, black text and one indigo
-action colour. The home hero adds a Three.js scene with a static WebP fallback.
+uses a shared shell, Inter, white surfaces, near-black text (#151515), muted gray
+(#757575), hairline borders (#EDEDED) and black actions in a 728px column,
+measured from the reference site. No decorative imagery or accent colour.
 The home and catalog show compact entries with thumbnails and clear release
 state. Solution and guide pages use the same typography, navigation,
 spacing and code treatments.

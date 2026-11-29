@@ -116,17 +116,11 @@ const briefs = [
       <section class="studio-cover lp-wide" aria-labelledby="hero-title">
         <div class="lp-hero">
           <div class="studio-cover-copy lp-hero-copy">
-            <p class="lp-pill">Codex <span aria-hidden="true">+</span> Claude Code</p>
             <h1 id="hero-title">{copy.heading}</h1>
-            <p class="lp-lead">{vi ? "Quy trình đóng gói cho Codex và Claude Code, có phiên bản, bằng chứng và hồ sơ bàn giao để đội bạn duyệt." : "Packaged workflows for Codex and Claude Code, with versions, evidence and a handoff your team can review."}</p>
             <div class="lp-actions">
               <a class="button lp-button" href="#install">{vi ? "Cài đặt ngay" : "Install now"}</a>
               <a class="button button-secondary lp-button" href={catalog}>{vi ? "Xem danh mục" : "Browse the catalog"}</a>
             </div>
-          </div>
-          <div class="lp-hero-visual">
-            <img class="lp-hero-img" src="/studio/3d/hero.webp" width="1600" height="1200" alt="" fetchpriority="high" decoding="async" />
-            <canvas class="lp-hero-canvas" aria-hidden="true" hidden></canvas>
           </div>
         </div>
 
@@ -180,7 +174,7 @@ const briefs = [
             <details class={`studio-dossier studio-dossier-${item.visual.kind}`} name="studio-brief">
               <summary aria-labelledby={`studio-brief-${item.visual.kind}`}>
                 <span class="studio-sample-image">
-                  <img src={`/studio/3d/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
+                  <img src={`/brand/skills/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
                 </span>
                 <span class="studio-sample-heading">
                   <span class="studio-sample-line"><span id={`studio-brief-${item.visual.kind}`} class="studio-sample-title">{item.name}</span><span class="studio-release">{item.release}</span></span>
@@ -301,22 +295,6 @@ const briefs = [
       </div>
     </section>
 
-    <script>
-      const canvas = document.querySelector<HTMLCanvasElement>(".lp-hero-canvas");
-      const image = document.querySelector<HTMLElement>(".lp-hero-img");
-      const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const wide = matchMedia("(min-width: 900px)").matches;
-      const gl = document.createElement("canvas").getContext("webgl2");
-      if (canvas && image && wide && !quiet && gl) {
-        const mount = () =>
-          import("../scripts/hero-scene.ts").then(({ mountScene }) => {
-            mountScene(canvas, { variant: "hero", interactive: true, animate: true });
-            canvas.hidden = false;
-            image.classList.add("is-hidden");
-          }).catch(() => {});
-        "requestIdleCallback" in window ? requestIdleCallback(mount) : setTimeout(mount, 400);
-      }
-    </script>
     <script is:inline src="/scripts/studio-prompt.js" defer></script>
     <script is:inline src="/scripts/open-setup.js" defer></script>
 </Base>

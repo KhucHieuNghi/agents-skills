@@ -2,23 +2,23 @@
 version: alpha
 name: NKSkills
 colors:
-  primary: "#181818"
-  secondary: "#626262"
-  tertiary: "#4F46E5"
+  primary: "#151515"
+  secondary: "#757575"
+  tertiary: "#151515"
   neutral: "#FFFFFF"
   surface: "#FFFFFF"
   surface-muted: "#F5F5F5"
-  text: "#181818"
-  text-muted: "#626262"
-  border: "#E6E6E6"
+  text: "#151515"
+  text-muted: "#757575"
+  border: "#EDEDED"
   on-tertiary: "#FFFFFF"
-  action-hover: "#4338CA"
+  action-hover: "#000000"
   blush-field: "#F5F5F5"
   sky-field: "#F3F3F3"
   apricot-field: "#F7F7F7"
   candidate-ink: "#505050"
-  accent-soft: "#EEF0FF"
-  accent-line: "#D9DCFF"
+  accent-soft: "#F5F5F5"
+  accent-line: "#EDEDED"
   code-surface: "#F4F4F4"
   code-ink: "#202020"
 typography:
@@ -39,7 +39,7 @@ typography:
     lineHeight: 1.65
 rounded:
   sm: 5px
-  md: 9px
+  md: 8px
 ---
 
 # NKSkills design system

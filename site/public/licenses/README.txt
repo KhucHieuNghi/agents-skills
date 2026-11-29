@@ -12,5 +12,3 @@ Full notice: ibm-plex-mono-OFL.txt
 Inter is licensed under SIL Open Font License 1.1.
 Full notice: inter-OFL.txt
 
-three.js is licensed under the MIT License.
-Full notice: three-MIT.txt
