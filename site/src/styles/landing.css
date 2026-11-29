@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: NKSkills monochrome (by request) · surface: absolute · posture: restrained · shape: Index-First · job: try · hero: Stage · nav: aligned wordmark with catalog and setup links · footer: compact reference links · signature: the live audit prompt */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, the prompt was clipped; gave the prompt and copy control separate space */
 /* Home: hero, start cards, skill list, steps, packages, install, details. */
 
 .studio-cover {
@@ -15,7 +17,7 @@
 }
 
 .studio-cover .actions {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   gap: var(--space-2);
 }
 
@@ -25,16 +27,15 @@
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: stretch;
   gap: var(--space-3);
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
 }
 
 .studio-recipe,
 .studio-start-links {
   min-width: 0;
-  padding: var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--paper);
+  padding: var(--space-2);
 }
 
 .studio-start-links {
@@ -58,8 +59,8 @@
 
 .studio-setup-links {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
-  margin-top: auto;
 }
 
 .studio-setup-links a {
@@ -100,7 +101,7 @@
 
 .studio-host-options label {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   align-items: center;
   padding-inline: var(--space-2);
   border-radius: 6px;
@@ -125,7 +126,7 @@
 #studio-host-claude:focus-visible
   ~ .studio-host-options
   label[for="studio-host-claude"] {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -154,7 +155,7 @@
 }
 
 .studio-command button {
-  min-height: 36px;
+  min-height: 44px;
   margin-inline-start: auto;
   padding: 0 var(--space-2);
   border: 1px solid var(--line);
@@ -358,7 +359,7 @@
 
 .studio-brief-links a {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   align-items: center;
 }
 
@@ -573,7 +574,7 @@
 
 .tab-list button[aria-pressed="true"] {
   background: var(--action);
-  color: #fff;
+  color: var(--paper);
 }
 
 .prompt-text {
@@ -684,7 +685,7 @@
   overflow-wrap: anywhere;
 }
 
-.security-card > p:first-child {
+.security-card > .security-provider {
   grid-column: 1;
   color: var(--ink-soft);
   font-size: var(--text-xs);
@@ -812,7 +813,7 @@
 }
 
 .tab-list button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: 999px;
 }
@@ -823,40 +824,9 @@
 
 /* Audit recipe: host pills, copy only */
 .studio-host-options label {
-  min-height: 36px;
+  min-height: 44px;
   padding-inline: var(--space-3);
   border-radius: 999px;
-}
-
-.studio-command {
-  align-items: center;
-  padding: 0;
-  background: none;
-}
-
-.studio-command code {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.studio-command button {
-  min-height: var(--control-height);
-  margin: 0;
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: 999px;
-  background: var(--action);
-  color: #fff;
-  font-size: var(--text-md);
-  font-weight: var(--weight-medium);
-}
-
-.studio-command button:hover {
-  background: var(--action-hover);
 }
 
 .studio-release {
@@ -869,7 +839,7 @@
 }
 
 .studio-sample-title {
-  color: #000;
+  color: var(--ink);
   font-weight: var(--weight-strong);
 }
 
@@ -906,12 +876,12 @@
   width: 100%;
   height: auto;
   border-radius: 20px;
-  background: #eeeeee;
+  background: var(--image-surface);
 }
 
 .studio-sample-image {
   border-color: transparent;
-  background: #eeeeee;
+  background: var(--image-surface);
 }
 
 .studio-sample-image img {
@@ -925,7 +895,6 @@
   }
 
   .studio-hero-art {
-    order: -1;
-    max-width: none;
+    max-width: 18rem;
   }
 }

@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: NKSkills monochrome (by request) · surface: absolute · posture: restrained · shape: Index-First · job: try · hero: Stage · nav: aligned wordmark with catalog and setup links · footer: compact reference links · signature: the live audit prompt */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, the prompt was clipped; gave the prompt and copy control separate space */
 /* Shared page patterns: breadcrumbs, page head, cards, lists, guides. */
 
 .content-page,
@@ -31,23 +33,6 @@
 .content-hero {
   display: grid;
   gap: var(--space-3);
-}
-
-.eyebrow {
-  margin: 0 0 var(--space-2);
-  color: var(--ink-soft);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-regular);
-}
-
-.dot {
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin-inline: var(--space-1);
-  border-radius: 50%;
-  background: currentColor;
-  vertical-align: middle;
 }
 
 .content-page h1,
@@ -253,6 +238,24 @@
   width: 72px;
   height: 72px;
   border-radius: var(--radius);
-  background: #eeeeee;
+  background: var(--image-surface);
   object-fit: contain;
+}
+
+.guide-page .guide-version {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 720px) {
+  .content-hero {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+}
+
+.guide-page .section-block > p,
+.guide-notice > p {
+  max-width: 68ch;
 }

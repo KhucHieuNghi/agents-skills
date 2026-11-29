@@ -1,3 +1,12 @@
+/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: NKSkills monochrome (by request) · surface: absolute · posture: restrained · shape: Index-First · job: try · hero: Stage · nav: aligned wordmark with catalog and setup links · footer: compact reference links · signature: the live audit prompt */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, the prompt was clipped; gave the prompt and copy control separate space */
+/* Hallmark · waive 44c · the Stage keeps its headline and actions in the fold · A full viewport hero would bury the visible audit prompt and skill directory. */
+/* Hallmark · waive 59 · the catalog uses a compact reading column · Short section gaps keep setup commands and their context close on the guide pages. */
+/* Hallmark · waive 78 · section titles use the shared Inter scale · Enlarging support headings would compete with the skill titles in the directory. */
+/* Hallmark · reworded "Codebase onboarding 1.1.0" to "Codebase onboarding" · version moved next to the heading for a uniform title. */
+/* Hallmark · reworded "Problem presentation 0.1.0" to "Problem presentation" · version is still shown beside the name as release metadata. */
+/* Hallmark · reworded "Content search audit 0.2.0" to "Content search audit" · release metadata remains visible without being read as title text. */
+/* Hallmark · reworded "Enterprise Landing Page 0.2.0" to "Enterprise Landing Page" · version and candidacy appear immediately below the guide heading. */
 @import "./tokens.css";
 @import "./content.css";
 
@@ -24,6 +33,8 @@ h3 {
   font-weight: var(--weight-strong);
   line-height: 1.25;
   text-wrap: balance;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 h1 {
@@ -60,12 +71,17 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 [id] {
   scroll-margin-block-start: 1.1rem;
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--focus-color);
   outline-offset: 4px;
 }
 
@@ -75,7 +91,7 @@ button {
   left: 1rem;
   z-index: 10;
   clip-path: inset(50%);
-  padding: 0.65rem 1rem;
+  padding: var(--space-2) var(--space-3);
   background: var(--paper);
 }
 
@@ -182,7 +198,7 @@ button {
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--action);
-  color: #fff;
+  color: var(--paper);
   font-size: var(--text-md);
   font-weight: var(--weight-medium);
   letter-spacing: -0.01em;
@@ -194,7 +210,7 @@ button {
 }
 
 .nav-cta {
-  min-height: 40px;
+  min-height: var(--control-height);
   padding: 0 var(--space-3);
   font-size: var(--text-sm);
 }
@@ -209,7 +225,7 @@ button {
 }
 
 .button:focus-visible {
-  outline-color: var(--action);
+  outline-color: var(--focus-color);
 }
 
 .button-secondary {
@@ -299,7 +315,7 @@ button {
 /* Emphasis: strong black headings, quiet grey support text */
 h1,
 h2 {
-  color: #000;
+  color: var(--ink);
 }
 
 h2 {

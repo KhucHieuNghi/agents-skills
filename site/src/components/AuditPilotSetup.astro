@@ -29,7 +29,7 @@ const openSeoGuide = "https://openseo.so/docs/google-integrations";
 ---
 <section class="audit-pilot-setup" id="content-audit-setup" aria-labelledby="content-audit-setup-title">
   <h3 id="content-audit-setup-title">{vi ? "Cài và chạy pilot Content Search Audit" : "Install and run the Content Search Audit pilot"}</h3>
-  <p>{vi ? "Gói thử nghiệm 0.3.49 · Cần curl, tar, Node.js 22 trở lên, npm và Codex hoặc Claude Code. Bạn có thể audit từ URL ngay sau khi cài." : "Pilot 0.3.49 · Requires curl, tar, Node.js 22 or later, npm, and Codex or Claude Code. Start with a URL as soon as the skill is installed."}</p>
+  <p>{vi ? "Gói thử nghiệm 0.3.49. Cần curl, tar, Node.js 22 trở lên, npm và Codex hoặc Claude Code. Bạn có thể audit từ URL ngay sau khi cài." : "Pilot 0.3.49. Requires curl, tar, Node.js 22 or later, npm, and Codex or Claude Code. Start with a URL as soon as the skill is installed."}</p>
   <ol>
     <li>
       <h4>{vi ? "Cài vào project mới" : "Install in a fresh project"}</h4>
@@ -52,15 +52,16 @@ const openSeoGuide = "https://openseo.so/docs/google-integrations";
   <details>
     <summary>{vi ? "Bổ sung số liệu bằng OpenSEO" : "Add measurements with OpenSEO"}</summary>
     <ol>
-      <li>{vi ? "Đăng ký hoặc đăng nhập OpenSEO và tạo project cho đúng domain." : "Sign in to OpenSEO and create a project for the site’s domain."} <a href="https://app.openseo.so/">{vi ? "Mở OpenSEO" : "Open OpenSEO"}</a></li>
-      <li>{vi ? "Dùng mục MCP only trong hướng dẫn tương ứng và xác nhận đăng nhập khi host yêu cầu." : "Follow the MCP-only setup for your host and approve sign-in when prompted."} <a href="https://openseo.so/docs/codex-plugin">Codex</a> · <a href="https://openseo.so/docs/claude-code-plugin">Claude Code</a></li>
-      <li>{vi ? "Trong OpenSEO, mở Project settings → Integrations để chọn đúng site Search Console và GA4 property. Gửi lại prompt kèm yêu cầu dùng OpenSEO chỉ đọc." : "In OpenSEO, open Project settings → Integrations and select the matching Search Console site and GA4 property. Rerun your prompt with a request to use read-only OpenSEO data."} <a href={openSeoGuide}>{vi ? "Hướng dẫn kết nối Google" : "Google integration guide"}</a></li>
+      <li>{vi ? "Đăng ký hoặc đăng nhập OpenSEO và tạo project cho đúng domain." : "Sign in to OpenSEO and create a project for the site’s domain."} <a href="https://app.openseo.so/">{vi ? "OpenSEO" : "OpenSEO"}</a></li>
+      <li>{vi ? "Dùng mục MCP only trong hướng dẫn tương ứng và xác nhận đăng nhập khi host yêu cầu." : "Follow the MCP-only setup for your host and approve sign-in when prompted."} <a href="https://openseo.so/docs/codex-plugin">Codex</a> <a href="https://openseo.so/docs/claude-code-plugin">Claude Code</a></li>
+      <li>{vi ? "Trong OpenSEO, mở Project settings → Integrations để chọn đúng site Search Console và GA4 property. Gửi lại prompt kèm yêu cầu dùng OpenSEO chỉ đọc." : "In OpenSEO, open Project settings → Integrations and select the matching Search Console site and GA4 property. Rerun your prompt with a request to use read-only OpenSEO data."} <a class="integration-link" href={openSeoGuide}>{vi ? "Kết nối Google" : "Connect Google"}</a></li>
     </ol>
     <p>{vi ? "Nếu thiếu tài khoản, quyền hoặc dữ liệu, skill tiếp tục bằng nguồn công khai và ghi rõ phần chưa xác minh." : "If an account, permission, or data is unavailable, the skill continues with public evidence and records what could not be verified."}</p>
   </details>
 </section>
 
 <style>
+  .integration-link { white-space: nowrap; }
   .audit-pilot-setup {
     margin-block: 1.5rem;
     padding: clamp(1rem, 4vw, 2.5rem);

@@ -3,16 +3,16 @@ version: alpha
 name: NKSkills
 colors:
   primary: "#0A0A0A"
-  secondary: "#757575"
+  secondary: "#626262"
   tertiary: "#0A0A0A"
   neutral: "#FFFFFF"
   surface: "#FFFFFF"
   surface-muted: "#F5F5F5"
   text: "#0A0A0A"
-  text-muted: "#757575"
+  text-muted: "#626262"
   border: "#EDEDED"
   on-tertiary: "#FFFFFF"
-  action-hover: "#000000"
+  action-hover: "#252525"
   blush-field: "#F5F5F5"
   sky-field: "#F3F3F3"
   apricot-field: "#F7F7F7"
@@ -70,7 +70,8 @@ navigation and metadata. Use the shared button and focus styles for actions.
 ## Page patterns
 
 - Home uses a 768px reading column and starts with the offer, a compact
-  audit prompt selector and host setup links. Release metadata sits inline
+  audit prompt selector with selectable prompt text and host setup links. On
+  narrow screens the headline, description and actions precede the artwork. Release metadata sits inline
   in each skill row, which opens output samples and setup links.
 - Catalog uses a consistent row rhythm for solution and source records.
   Release status, immutable source revisions and licenses are visible.

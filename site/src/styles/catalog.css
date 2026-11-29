@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · redesign: full · genre: modern-minimal · theme: NKSkills monochrome (by request) · surface: absolute · posture: restrained · shape: Index-First · job: try · hero: Stage · nav: aligned wordmark with catalog and setup links · footer: compact reference links · signature: the live audit prompt */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, the prompt was clipped; gave the prompt and copy control separate space */
 /* Catalog: summary chips, solution rows, upstream table. */
 
 .catalog-hero {
@@ -108,10 +110,26 @@
   font-weight: var(--weight-medium);
 }
 
-.catalog-solution h3 span {
+.catalog-version {
   color: var(--ink-soft);
   font-size: var(--text-xs);
   font-weight: var(--weight-regular);
+}
+
+.catalog-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-2);
+}
+
+.catalog-number {
+  display: inline-block;
+  text-transform: lowercase;
+}
+
+.catalog-number::first-letter {
+  text-transform: uppercase;
 }
 
 .catalog-solution p {
@@ -222,6 +240,6 @@
 .catalog-solution-art {
   padding: 2px;
   border-color: transparent;
-  background: #eeeeee;
+  background: var(--image-surface);
   object-fit: contain;
 }

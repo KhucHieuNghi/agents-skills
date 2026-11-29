@@ -116,6 +116,7 @@ const briefs = [
       <div class="studio-hero">
         <div class="studio-cover-copy">
             <h1 id="hero-title">{copy.heading}</h1>
+            <p class="lead">{vi ? "Quy trình đóng gói cho Codex và Claude Code." : "Packaged workflows for Codex and Claude Code."}</p>
             <div class="actions">
               <a class="button" href="#install">{vi ? "Cài đặt ngay" : "Install now"}</a>
               <a class="button button-secondary" href={catalog}>{vi ? "Xem danh mục" : "Browse the catalog"}</a>
@@ -146,7 +147,7 @@ const briefs = [
                       data-failure={vi ? "Chọn và sao chép prompt trực tiếp." : "Select and copy the prompt directly."}>{vi ? "Sao chép" : "Copy"}</button>
                   </div>
                   <div class="studio-recipe-footer">
-                    <a href={guide + "#content-search-audit-pilot"}>{vi ? "Cài skill và chạy pilot" : "Install and run the pilot"} <span aria-hidden="true">↗</span></a>
+                    <a href={guide + "#content-search-audit-pilot"}>{vi ? "Cài skill và chạy pilot" : "Install and run the pilot"}</a>
                     <span class="studio-copy-status" role="status"></span>
                   </div>
                 </div>
@@ -156,8 +157,8 @@ const briefs = [
           <aside class="studio-start-links" aria-labelledby="studio-host-links-title">
             <h2 id="studio-host-links-title">{vi ? "Cài đặt" : "Setup guides"}</h2>
             <div class="studio-setup-links">
-              <a href={codex}>Codex <span aria-hidden="true">↗</span></a>
-              <a href={claude}>Claude Code <span aria-hidden="true">↗</span></a>
+              <a href={codex}>Codex</a>
+              <a href={claude}>Claude Code</a>
             </div>
           </aside>
         </div>
@@ -166,7 +167,7 @@ const briefs = [
       <section class="container studio-briefs" id="briefs" aria-labelledby="studio-briefs-title">
         <div class="studio-section-intro">
           <h2 id="studio-briefs-title">Solution Skills</h2>
-          <a class="studio-directory-link" href={catalog}>{vi ? "Xem toàn bộ danh mục" : "Browse the catalog"} <span aria-hidden="true">↗</span></a>
+          <a class="studio-directory-link" href={catalog}>{vi ? "Xem toàn bộ danh mục" : "Browse the catalog"}</a>
         </div>
         <div class="studio-dossiers" id="solutions">
           {briefs.map((item) => (
@@ -188,9 +189,9 @@ const briefs = [
                   {item.context && <p class="studio-context">{item.context}</p>}
                   <div class="studio-brief-links">
                     {item.visual.kind === "deck" && <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/solutions/problem-presentation.yaml">{vi ? "Xem manifest" : "View manifest"}</a>}
-                    <a href={codex + item.anchor}>Codex<span class="studio-visually-hidden">{` · ${item.name}`}</span></a>
-                    <a href={claude + item.anchor}>Claude Code<span class="studio-visually-hidden">{` · ${item.name}`}</span></a>
-                    {item.setup && <a href={item.setup}>{vi ? "Các bước cài" : "Installation steps"}<span class="studio-visually-hidden">{` · ${item.name}`}</span></a>}
+                    <a href={codex + item.anchor} aria-label={`Codex · ${item.name}`}>Codex</a>
+                    <a href={claude + item.anchor} aria-label={`Claude Code · ${item.name}`}>Claude Code</a>
+                    {item.setup && <a href={item.setup} aria-label={`${vi ? "Các bước cài" : "Installation steps"} · ${item.name}`}>{vi ? "Các bước cài" : "Installation steps"}</a>}
                   </div>
                 </div>
                 <figure>
@@ -256,15 +257,15 @@ const briefs = [
           <p><a class="text-link" href="#content-audit-setup">{vi ? "Cài pilot audit" : "Audit pilot setup"}</a></p>
         </header>
         <details class="setup-disclosure">
-          <summary>{vi ? "Content Search Audit · Cài đặt và pilot" : "Content Search Audit · Setup and pilot"}</summary>
+          <summary>{vi ? "Content Search Audit. Cài đặt và pilot" : "Content Search Audit. Setup and pilot"}</summary>
           <AuditPilotSetup locale={locale} />
         </details>
         <details class="setup-disclosure">
-          <summary>{vi ? "Content Search Audit · Nguồn và kiểm chứng" : "Content Search Audit · Sources and verification"}</summary>
+          <summary>{vi ? "Content Search Audit. Nguồn và kiểm chứng" : "Content Search Audit. Sources and verification"}</summary>
           <ContentAuditEvidence locale={locale} />
         </details>
         <details class="setup-disclosure">
-          <summary>{vi ? "Enterprise Landing Page · Cài đặt và prompt" : "Enterprise Landing Page · Setup and prompts"}</summary>
+          <summary>{vi ? "Enterprise Landing Page. Cài đặt và prompt" : "Enterprise Landing Page. Setup and prompts"}</summary>
           <EnterpriseLandingSetup locale={locale} />
         </details>
         <aside class="design-practice" aria-label={vi ? "Quy trình thiết kế đề xuất" : "Recommended design practice"}>
@@ -277,14 +278,14 @@ const briefs = [
     <section class="container studio-section security-section" id="security" aria-labelledby="security-title">
       <header class="studio-section-intro">
         <h2 id="security-title">{vi ? "Nguồn bảo mật công khai" : "Public security sources"}</h2>
-        <p class="security-footnote">{vi ? "Chưa có security Solution Skill để cài từ NKSkills." : "NKSkills has no installable security Solution Skill yet."} <a href={catalog + "#security-upstreams"}>{vi ? "Xem nguồn và giấy phép" : "View sources and licenses"} ↗</a></p>
+        <p class="security-footnote">{vi ? "Chưa có security Solution Skill để cài từ NKSkills." : "NKSkills has no installable security Solution Skill yet."} <a href={catalog + "#security-upstreams"}>{vi ? "Xem nguồn và giấy phép" : "View sources and licenses"}</a></p>
       </header>
       <div class="security-grid">
         {securityUpstreams.map((item) => (
           <article class="security-card">
-            <p>{item.provider} · {vi ? "Upstream đang theo dõi" : "Tracked upstream"}</p>
             <h3>{item.id}</h3>
-            <a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`}>{vi ? "Xem nguồn đã khóa phiên bản" : "View pinned source"} <span aria-hidden="true">↗</span></a>
+            <p class="security-provider">{item.provider}. {vi ? "Upstream đang theo dõi" : "Tracked upstream"}</p>
+            <a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`}>{vi ? "Xem nguồn đã khóa phiên bản" : "View pinned source"}</a>
           </article>
         ))}
       </div>

@@ -12,14 +12,14 @@ const skillSources = lock.sources.filter((source): source is Source => source.ki
 const attribution = "https://github.com/KhucHieuNghi/agents-skills/blob/content-search-audit-v0.2.0/skills/content-search-audit/NOTICE.md";
 ---
 <section class="audit-evidence" id="content-audit-evidence" aria-labelledby="audit-evidence-title">
-  <p class="eyebrow">CONTENT SEARCH AUDIT / {vi ? "NGUỒN & KIỂM CHỨNG" : "SOURCES & VERIFICATION"}</p>
+
   <h3 id="audit-evidence-title">{vi ? "Kế thừa có ghi nguồn. Giá trị riêng có thể kiểm tra." : "Attributed methods. Original work you can inspect."}</h3>
   <div class="evidence-columns">
     <div>
       <h4>{vi ? "Năm skill nguồn, một gói khách hàng" : "Five source skills, one customer package"}</h4>
       <p>{vi ? "Chọn lọc và điều chỉnh phương pháp từ Corey Haines và Profound, với revision được khóa và giấy phép MIT được giữ lại. Không nhập mã thực thi upstream; khách hàng không cần cài năm skill riêng." : "Selected methods adapted from Corey Haines and Profound, with pinned revisions and retained MIT notices. No upstream executable code is included; customers do not install five separate skills."}</p>
       <ul class="source-list">
-        {skillSources.map(source => <li><span>{source.id.startsWith("corey-") ? "Corey Haines" : "Profound"}</span><a href={`${source.repository}/tree/${source.revision}/${source.skillPath}`}>{source.skillPath.split("/").at(-1)} <span aria-hidden="true">↗</span></a></li>)}
+        {skillSources.map(source => <li><span>{source.id.startsWith("corey-") ? "Corey Haines" : "Profound"}</span><a href={`${source.repository}/tree/${source.revision}/${source.skillPath}`}>{source.skillPath.split("/").at(-1)}</a></li>)}
       </ul>
     </div>
     <div>
@@ -36,7 +36,7 @@ const attribution = "https://github.com/KhucHieuNghi/agents-skills/blob/content-
   </div>
   <div class="evidence-limit">
     <p>{vi ? "Tập thử phát triển nhỏ, chưa chứng minh độ chính xác tổng quát hoặc lợi thế so với host không dùng skill. Review độc lập bắt buộc trước khi dùng kết luận; không bảo đảm ranking hay AI citation." : "Small development trials do not establish general accuracy or an advantage over a host without the skill. Independent review is mandatory before relying on conclusions; no ranking or AI citation guarantee."}</p>
-    <p>{vi ? "Hồ sơ dành cho khách hàng trình bày từng kịch bản, mẫu số, kết quả gốc/bản sửa và giới hạn. Website chỉ tóm tắt bằng chứng." : "The customer dossier details scenarios, denominators, original/corrected outcomes and limitations. This website summarizes the evidence."} <a href={attribution}>{vi ? "Xem attribution của gói" : "View package attribution"} ↗</a></p>
+    <p>{vi ? "Hồ sơ dành cho khách hàng trình bày từng kịch bản, mẫu số, kết quả gốc/bản sửa và giới hạn. Website chỉ tóm tắt bằng chứng." : "The customer dossier details scenarios, denominators, original/corrected outcomes and limitations. This website summarizes the evidence."} <a href={attribution}>{vi ? "Nguồn của gói" : "Package sources"}</a></p>
   </div>
 </section>
 <style>

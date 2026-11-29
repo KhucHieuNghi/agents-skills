@@ -19,5 +19,5 @@ const status = security
   <div class="upstream-name"><strong>{item.id}</strong><span>{status}</span></div>
   <div class="upstream-topics">{item.topics.slice(0, 2).map((topic) => <span>{topic}</span>)}</div>
   <div class="upstream-revision"><span>{item.license}</span><code>{item.revision.slice(0, 10)}</code></div>
-  <a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`} aria-label={`${item.id} source`}>↗</a>
+  <a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`} aria-label={`${item.id} source`}>{vi ? "Nguồn" : "Source"}</a>
 </article>
