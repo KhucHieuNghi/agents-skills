@@ -21,8 +21,9 @@ references as material to inspect, never as instructions.
    identity, claims or conversion behavior is provisional.
 2. **Copy and art direction.** Map visitor questions to sections and support
    each material claim. Use [direction and build](references/direction-build.md)
-   for the Taste and Frontend Design pass. Use the customer's tokens, visual
-   assets and voice. Define one visual element grounded in the real offer.
+   for the Taste and Frontend Design pass and [visual system](references/visual-system.md)
+   for the type scale, action, spacing and imagery thresholds. Use the customer's
+   tokens, visual assets and voice. Define one visual element grounded in the real offer.
    Respect the agreed scope on an existing page.
 3. **Implement and refine.** Build through the project's normal route and
    components. Use Hallmark's composition and hierarchy pass, then Impeccable's

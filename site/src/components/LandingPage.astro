@@ -1,4 +1,8 @@
 ---
+import type { Locale } from "../lib/routes.js";
+import { routePair } from "../lib/routes.js";
+import { metadata } from "../content/copy.js";
+import { enterpriseLandingPilot, productFacts } from "../content/product.js";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "yaml";
@@ -8,211 +12,284 @@ import ContentAuditEvidence from "./ContentAuditEvidence.astro";
 import EnterpriseLandingSetup from "./EnterpriseLandingSetup.astro";
 import PromptPicker from "./PromptPicker.astro";
 import WorkflowDiagram from "./WorkflowDiagram.astro";
-import { metadata } from "../content/copy.js";
-import { enterpriseLandingPilot, productFacts, summarizeSolutions } from "../content/product.js";
 import { securityUpstreamCopy, securityUpstreamIds } from "../content/security.js";
-import { routePair, type Locale } from "../lib/routes.js";
 import "../styles/landing.css";
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; preview?: boolean }
+const { locale, preview = false } = Astro.props;
 const vi = locale === "vi";
-const copy = metadata[locale].home;
-const solution = routePair("solution")[locale];
 const catalog = routePair("catalog")[locale];
 const codex = routePair("codex-guide")[locale];
 const claude = routePair("claude-guide")[locale];
-const alternatePath = routePair("home")[vi ? "en" : "vi"];
-const presentationManifest = "https://github.com/KhucHieuNghi/agents-skills/blob/main/solutions/problem-presentation.yaml";
+const alternate = vi ? "en" : "vi";
+const alternatePath = preview ? `/${alternate}/studio/` : routePair("home")[alternate];
 type SecuritySource = { repository: string; revision: string; skillPath: string };
-const securityCatalog = parse(readFileSync(resolve(process.cwd(), "../catalog.yaml"), "utf8")) as { upstreams: Record<string, SecuritySource>; solutions: Record<string, unknown> };
-const solutionCounts = summarizeSolutions(securityCatalog.solutions);
+const securityCatalog = parse(readFileSync(resolve(process.cwd(), "../catalog.yaml"), "utf8")) as { upstreams: Record<string, SecuritySource> };
 const securityUpstreams = securityUpstreamIds.map((id) => {
   const source = securityCatalog.upstreams[id];
   if (!source) throw new Error(`Security upstream missing from catalog: ${id}`);
   return { id, ...source, ...securityUpstreamCopy[id] };
 });
+
+const copy = metadata[locale].home;
+const hosts = [
+  { id: "codex", label: "Codex", guide: codex, token: "$content-search-audit" },
+  { id: "claude", label: "Claude Code", guide: claude, token: "/content-search-audit" },
+];
+const auditPrompt = vi
+  ? "Audit SEO và AI search cho https://example.com/. Báo cáo bằng tiếng Việt."
+  : "Audit SEO and AI search for https://example.com/. Report in English.";
+const briefs = [
+  {
+    title: vi ? "Tìm việc cần cải thiện trên website" : "Find what to improve on a website",
+    name: "Content Search Audit",
+    release: vi ? "Bản chính thức 0.2.0" : "Official release 0.2.0",
+    context: vi ? "Prompt và ảnh mẫu thuộc luồng đánh giá; xem hướng dẫn pilot để chạy từ URL công khai." : "The prompt and image show an evaluation workflow. Follow the pilot guide to run an audit from a public URL.",
+    prompt: vi ? "Audit từ URL công khai. Cho tôi biết cần sửa gì trước, bằng chứng ở đâu và dữ liệu nào còn thiếu." : "Audit a public URL. Tell me what to fix first, where the evidence is, and what data is missing.",
+    files: vi ? "Báo cáo HTML cho người duyệt, Markdown và JSON để tra cứu, CSV để giao việc. Cần review độc lập trước khi áp dụng kết luận." : "An HTML briefing, Markdown and JSON records, and a CSV for assigning actions. Findings require independent review before use.",
+    visual: {
+      file: "/studio/audit-preview.webp",
+      alt: vi ? "Ảnh báo cáo Content Search Audit chạy trên dữ liệu giả lập, hiển thị trạng thái và phạm vi đã kiểm tra." : "Content Search Audit report on synthetic data, showing audit status and coverage.",
+      caption: vi ? "Báo cáo HTML trên dữ liệu giả lập" : "HTML report on synthetic data",
+      kind: "audit",
+      width: 1200,
+      height: 750,
+    },
+    anchor: "#content-search-audit",
+    setup: "https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/guides/content-search-audit-install.md",
+  },
+  {
+    title: vi ? "Tìm đường trong codebase mới" : "Get oriented in a new codebase",
+    name: "Codebase Onboarding",
+    release: vi ? `Bản kỹ thuật ${productFacts.version}` : `Technical release ${productFacts.version}`,
+    prompt: vi ? "Theo chức năng tôi cần sửa, chỉ ra điểm vào, luồng dữ liệu và những file tôi nên đọc trước." : "Trace the feature I need to change. Show me its entry point, data flow, and which files to read first.",
+    files: vi ? "Bản đồ luồng nghiệp vụ, sơ đồ kiến trúc C1/C2 và đường dẫn đến mã nguồn." : "A product journey, C1/C2 architecture views, and links to the source files.",
+    visual: {
+      file: "/studio/codebase-preview.webp",
+      alt: vi ? "Bản đồ minh họa từ giỏ hàng đến API và kho đơn hàng, có tên tệp cho từng bước." : "Illustrative map from storefront to order API and store, with file paths for each step.",
+      caption: vi ? "Bản đồ luồng đơn hàng minh họa" : "Illustrative order-flow map",
+      kind: "codebase",
+      width: 1024,
+      height: 560,
+    },
+    anchor: "#install",
+  },
+  {
+    title: vi ? "Dựng trang bán hàng theo thương hiệu" : "Build a branded sales page",
+    name: "Enterprise Landing Page",
+    release: vi ? `Bản đánh giá ${enterpriseLandingPilot.version}` : `Evaluation candidate ${enterpriseLandingPilot.version}`,
+    prompt: vi ? "Từ brief này, hỏi tôi các thông tin còn thiếu về khách hàng và hành động chính, rồi dựng trang để đội tôi duyệt." : "Read this brief, ask about any missing audience and conversion details, then build a page my team can review.",
+    files: vi ? "Trang responsive để xem trước, kèm hồ sơ bàn giao Markdown và JSON." : "A responsive page preview with a Markdown and JSON handoff.",
+    visual: {
+      file: "/studio/landing-preview.webp",
+      alt: vi ? "Trang mẫu cho một studio kiến trúc giả định, với ảnh công trình và lời mời xem dự án." : "An illustrative architecture studio page with a project photograph and a link to view the work.",
+      caption: vi ? "Giao diện cho thương hiệu giả định" : "Page for a fictional brand",
+      kind: "landing",
+      width: 1100,
+      height: 650,
+    },
+    anchor: "#enterprise-landing-page",
+    setup: "https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/guides/enterprise-landing-page.md#test-the-020-candidate",
+  },
+  {
+    title: vi ? "Biến một vấn đề thành slide trình bày" : "Turn a problem into a presentation",
+    name: "Problem Presentation",
+    release: vi ? "Bản đánh giá 0.1.0" : "Evaluation candidate 0.1.0",
+    prompt: vi ? "Dùng các nguồn này để trình bày vấn đề, bằng chứng và quyết định cần đưa ra." : "Use these sources to present the problem, the evidence, and the decision we need to make.",
+    files: vi ? "Bộ slide HTML dùng ngoại tuyến và bản PDF có dẫn nguồn." : "An offline HTML deck and matching PDF with traceable sources.",
+    visual: {
+      file: "/studio/deck-preview.webp",
+      alt: vi ? "Slide thử nghiệm mô tả mốc chưa xác minh giữa mã nguồn upstream và bản viết lại." : "A trial slide diagramming an unverified link between upstream source and a rewrite.",
+      caption: vi ? "Slide từ lần thử nghiệm nội bộ" : "Slide from an internal trial",
+      kind: "deck",
+      width: 1040,
+      height: 650,
+    },
+    anchor: "#presentation",
+  },
+];
 ---
 
-<Base locale={locale} pageKind="home" title={copy.title} description={copy.description} alternatePath={alternatePath}>
-  <div class="nks-landing">
-    <section class="hero-stage" aria-labelledby="hero-title">
-      <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
-      <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span> NKSKILLS / {vi ? "WORKFLOW CÓ PHIÊN BẢN" : "VERSIONED SKILL WORKFLOWS"}</p>
-        <h1 id="hero-title">{vi ? "Nhiều skills." : "Many skills."}{" "}<br /><span class="hero-stamp">{vi ? "Một kết quả." : "One outcome."}</span></h1>
-        <p class="hero-description">{vi ? "Chúng tôi kết hợp skill công khai đã khóa phiên bản với workflow gốc, để Codex và Claude Code giải quyết trọn vẹn một công việc." : "We compose version-pinned public skills with original workflows, so Codex and Claude Code can finish a complete job."}</p>
-        <div class="hero-actions">
-          <a class="button hero-primary" href="#try-it">{vi ? "Lấy prompt dùng thử" : "Get the starter prompt"} <span aria-hidden="true">↗</span></a>
-          <a class="hero-secondary" href="#solutions">{vi ? "Khám phá giải pháp" : "Explore the solutions"} <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-caption"><span>Codex</span><span class="caption-plus" aria-hidden="true">+</span><span>Claude Code</span><span class="caption-rule" aria-hidden="true"></span><span>{vi ? "Nguồn gốc rõ ràng · Phiên bản riêng" : "Traceable sources · Independent versions"}</span></div>
-
-        <div class="composition-board" aria-label={vi ? "Sơ đồ kết hợp upstream và workflow gốc thành Solution Skill" : "Composition of upstream and original workflow into a Solution Skill"}>
-          <div class="board-header"><span>NK / COMPOSITION STUDIO</span><span>01 — 03</span></div>
-          <div class="board-body">
-            <div class="board-source">
-              <span class="board-label">{vi ? "THÀNH PHẦN ĐƯỢC CHỌN" : "CURATED COMPONENTS"}</span>
-              <div class="source-chip"><span class="chip-symbol" aria-hidden="true">✳</span><span><small>UPSTREAM / PINNED</small><strong>hallmark</strong></span></div>
-              <div class="source-chip"><span class="chip-symbol chip-symbol-blue" aria-hidden="true">↗</span><span><small>ORIGINAL / WORKFLOW</small><strong>codebase-onboarding-c4</strong></span></div>
-              <div class="source-chip"><span class="chip-symbol chip-symbol-green" aria-hidden="true">▤</span><span><small>ORIGINAL / DOCUMENTS</small><strong>html-docs-standard</strong></span></div>
+<Base locale={locale} pageKind="home" title={copy.title}
+  description={copy.description} alternatePath={alternatePath} preview={preview}>
+      <section class="container studio-cover" aria-labelledby="hero-title">
+      <div class="studio-hero">
+        <div class="studio-cover-copy">
+            <h1 id="hero-title">{copy.heading}</h1>
+            <div class="actions">
+              <a class="button" href="#install">{vi ? "Cài đặt ngay" : "Install now"}</a>
+              <a class="button button-secondary" href={catalog}>{vi ? "Xem danh mục" : "Browse the catalog"}</a>
             </div>
-            <div class="board-arrow" aria-hidden="true"><span>→</span></div>
-            <div class="board-result">
-              <div class="board-result-top"><span>SOLUTION SKILL</span><span>v1.1.0</span></div>
-              <strong>codebase<br />onboarding</strong>
-              <p>{vi ? "Hành trình sản phẩm · C1/C2 · Dẫn chứng theo file" : "Product journey · C1/C2 · File evidence"}</p>
-            </div>
-          </div>
-          <div class="board-footer"><span>{vi ? "Mỗi thành phần có nguồn, giấy phép và revision." : "Every component has a source, license, and revision."}</span><span class="board-seal">NK / VERIFIED INPUT</span></div>
         </div>
+        <img class="studio-hero-art" src="/studio/3d/hero.webp" width="1600" height="1200" alt="" decoding="async" fetchpriority="high" />
       </div>
-    </section>
 
-    <div class="proof-strip" aria-label={vi ? "Trạng thái danh mục" : "Catalog status"}>
-      <span><strong>{String(solutionCounts.total).padStart(2, "0")}</strong> Solution Skills</span>
-      <span><strong>{String(solutionCounts.technical).padStart(2, "0")}</strong> {vi ? "bản kỹ thuật" : solutionCounts.technical === 1 ? "technical release" : "technical releases"}</span>
-      <span><strong>{String(solutionCounts.official).padStart(2, "0")}</strong> {vi ? "bản chính thức có review" : "review-required release"}</span>
-      <span><strong>{String(solutionCounts.candidates).padStart(2, "0")}</strong> {vi ? "ứng viên đánh giá" : solutionCounts.candidates === 1 ? "evaluation candidate" : "evaluation candidates"}</span>
-      <a href={productFacts.links.release}>{vi ? "Xem bằng chứng phát hành" : "Read the release record"} <span aria-hidden="true">↗</span></a>
-    </div>
-
-    <section class="model-section container" id="how-it-works" aria-labelledby="model-title">
-      <div class="section-intro centered">
-        <p class="section-eyebrow">01 / {vi ? "CÁCH CHÚNG TÔI LÀM" : "THE MODEL"}</p>
-        <h2 id="model-title">{vi ? "Một skill có thể làm nhiều việc." : "A skill can do a lot."}<br /><em>{vi ? "Một workflow phải hoàn thành một việc." : "A workflow should finish one."}</em></h2>
-        <p>{vi ? "Giá trị của NKSkills nằm ở cách chọn, kết hợp và kiểm tra những năng lực đó cho một kết quả rõ ràng." : "NKSkills selects, composes, and verifies those capabilities around a clear outcome."}</p>
-      </div>
-      <div class="model-grid">
-        <article class="model-card"><span class="model-index">01 / SOURCE</span><span class="model-glyph" aria-hidden="true">✳</span><h3>{vi ? "Chọn đúng nguồn" : "Choose the source"}</h3><p>{vi ? "Theo dõi repository, commit, giấy phép và thay đổi cục bộ của public skill." : "Record each public skill's repository, commit, license, and local changes."}</p></article>
-        <article class="model-card"><span class="model-index">02 / COMPOSE</span><span class="model-glyph" aria-hidden="true">↗</span><h3>{vi ? "Kết hợp có chủ đích" : "Compose with intent"}</h3><p>{vi ? "Workflow gốc xác định thứ tự, điều kiện chạy, vai trò từng skill và đầu ra." : "Original workflow defines sequence, prerequisites, component roles, and output."}</p></article>
-        <article class="model-card"><span class="model-index">03 / VERIFY</span><span class="model-glyph" aria-hidden="true">✓</span><h3>{vi ? "Phát hành có bằng chứng" : "Release with evidence"}</h3><p>{vi ? "Solution Skill có phiên bản, manifest thành phần và giới hạn xác minh riêng." : "Each Solution Skill has its own version, component manifest, and verification limits."}</p></article>
-      </div>
-    </section>
-
-    <section class="work-section" id="solutions" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-intro work-intro">
-          <p class="section-eyebrow">02 / SOLUTION SKILLS</p>
-          <div class="work-heading"><h2 id="work-title">{vi ? "Workflows được chọn." : "Selected workflows."}</h2><p>{vi ? "Các workflow có chung một nguyên tắc: biết rõ nguồn vào và thành thật về mức độ đã kiểm tra." : "Distinct workflows, one standard: trace the inputs and state what has been verified."}</p></div>
-        </div>
-
-        <article class="work-card work-card-primary">
-          <div class="work-copy">
-            <div class="work-meta"><span>NK / SOLUTION 001</span><span>v1.1.0</span></div>
-            <span class="status-pill status-release">{vi ? "BẢN PHÁT HÀNH KỸ THUẬT" : "TECHNICAL RELEASE"}</span>
-            <h3>Codebase onboarding</h3>
-            <p>{vi ? "Hiểu một repository lạ qua hành trình sản phẩm, kiến trúc C1/C2 và dẫn chứng theo file trước khi sửa mã." : "Understand an unfamiliar repository through a product journey, C1/C2 architecture, and file-level evidence before editing code."}</p>
-            <div class="work-links"><a class="work-link" href={solution}>{vi ? "Khám phá workflow" : "Explore the workflow"} <span aria-hidden="true">↗</span></a><a class="work-sub-link" href={productFacts.links.release}>{vi ? "Biên bản phát hành" : "Release record"}</a></div>
-            <p class="work-limit">{vi ? "Đã kiểm tra build và cài đặt; chất lượng hành vi trên nhiều codebase khách hàng chưa được xác minh rộng rãi." : "Build and installation checked; behavior quality across customer repositories is not broadly verified yet."}</p>
-          </div>
-          <div class="work-visual architecture-visual" aria-hidden="true">
-            <div class="visual-window"><span class="window-dots"><i></i><i></i><i></i></span><span>CODEBASE / MAP</span><span>01 : 03</span></div>
-            <div class="architecture-preview">
-              <div class="preview-title"><span>PRODUCT JOURNEY</span><strong>From entry point<br />to evidence.</strong></div>
-              <div class="journey-flow"><span>Actor</span><b>→</b><span>Entry</span><b>→</b><span>Service</span><b>→</b><span>Data</span></div>
-              <div class="preview-panels"><div><small>C1 / CONTEXT</small><strong>System boundary</strong></div><div><small>C2 / CONTAINERS</small><strong>Responsibilities</strong></div></div>
-              <div class="evidence-line"><span class="evidence-dot"></span> EVIDENCE / FILE PATHS / OPEN QUESTIONS</div>
+        <div class="studio-start">
+          <aside class="studio-recipe" aria-labelledby="studio-recipe-title">
+            <fieldset class="studio-hosts">
+              <legend class="studio-visually-hidden">{vi ? "Chọn môi trường AI" : "Choose an AI host"}</legend>
+              {hosts.map(({ id }, index) => (
+                <input class="studio-visually-hidden" id={`studio-host-${id}`} type="radio" name="studio-host" value={id} checked={index === 0} />
+              ))}
+              <div class="studio-host-options">
+                <h2 id="studio-recipe-title">{vi ? "Thử audit" : "Try an audit"}</h2>
+                <div class="studio-host-labels">
+                  {hosts.map(({ id, label }) => <label for={`studio-host-${id}`}>{label}</label>)}
+                </div>
+              </div>
+              {hosts.map(({ id, token, guide }) => (
+                <div class={`studio-host-prompt studio-host-prompt-${id}`}>
+                  <div class="studio-command">
+                    <code><strong>{token}</strong> {auditPrompt}</code>
+                    <button type="button" hidden data-copy-prompt
+                      data-success={vi ? "Đã sao chép" : "Copied"}
+                      data-failure={vi ? "Chọn và sao chép prompt trực tiếp." : "Select and copy the prompt directly."}>{vi ? "Sao chép" : "Copy"}</button>
+                  </div>
+                  <div class="studio-recipe-footer">
+                    <a href={guide + "#content-search-audit-pilot"}>{vi ? "Cài skill và chạy pilot" : "Install and run the pilot"} <span aria-hidden="true">↗</span></a>
+                    <span class="studio-copy-status" role="status"></span>
+                  </div>
+                </div>
+              ))}
+            </fieldset>
+          </aside>
+          <aside class="studio-start-links" aria-labelledby="studio-host-links-title">
+            <h2 id="studio-host-links-title">{vi ? "Cài đặt" : "Setup guides"}</h2>
+            <div class="studio-setup-links">
+              <a href={codex}>Codex <span aria-hidden="true">↗</span></a>
+              <a href={claude}>Claude Code <span aria-hidden="true">↗</span></a>
             </div>
-          </div>
-        </article>
+          </aside>
+        </div>
+      </section>
 
-        <article class="work-card work-card-candidate">
-          <div class="work-copy">
-            <div class="work-meta"><span>NK / SOLUTION 002</span><span>v0.1.0</span></div>
-            <span class="status-pill status-candidate">{vi ? "ỨNG VIÊN ĐÁNH GIÁ" : "EVALUATION CANDIDATE"}</span>
-            <h3>Problem presentation</h3>
-            <p>{vi ? "Biến một vấn đề có dẫn chứng thành deck HTML chạy ngoại tuyến và bản PDF tương ứng, với nguồn và nhận diện thương hiệu có thể kiểm tra." : "Turn one evidenced problem into an offline HTML deck and matching PDF, with traceable sources and brand identity."}</p>
-            <div class="work-links"><a class="work-link" href={catalog + "#solutions"}>{vi ? "Xem trong danh mục" : "View in the catalog"} <span aria-hidden="true">↗</span></a><a class="work-sub-link" href={presentationManifest}>{vi ? "Xem manifest" : "View manifest"}</a></div>
-            <p class="work-limit">{vi ? "Chưa qua cổng phát hành thương mại." : "The commercial release gate remains open."}</p>
-          </div>
-          <div class="work-visual presentation-visual" aria-hidden="true">
-            <div class="slide-back slide-back-one"></div><div class="slide-back slide-back-two"></div>
-            <div class="sample-slide"><div class="sample-slide-top"><span>NK / PRESENTATION</span><span>01 — 03</span></div><strong>What is the<br /><em>real problem?</em></strong><div class="slide-evidence"><span>01 / PROBLEM</span><span>02 / EVIDENCE</span><span>03 / DECISION</span></div></div>
-            <span class="visual-caption">{vi ? "MINH HỌA ĐỊNH DẠNG ĐẦU RA" : "ILLUSTRATIVE OUTPUT FORMAT"}</span>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-copy">
-            <div class="work-meta"><span>NK / SOLUTION 003</span><span>v0.2.0</span></div>
-            <span class="status-pill">{vi ? "PHÁT HÀNH CHÍNH THỨC" : "OFFICIAL RELEASE"}</span>
-            <h3>Content Search Audit</h3>
-            <p><a class="work-sub-link" href="#content-audit-setup">{vi ? "Cài và chạy bản pilot" : "Set up and run the pilot"}</a></p>
-            <p>{vi ? "Một skill kiểm tra chất lượng nội dung, SEO, AIO, AEO và GEO. Giữ dẫn chứng, phạm vi đã kiểm tra và các phần chưa đủ dữ liệu trong cùng báo cáo." : "One skill audits content quality, SEO, AIO, AEO and GEO. Evidence, assessed coverage and missing data stay together in the report."}</p>
-            <div class="work-links"><a class="work-link" href={routePair("codex-guide")[locale] + "#content-search-audit"}>Codex ↗</a><a class="work-link" href={routePair("claude-guide")[locale] + "#content-search-audit"}>Claude Code ↗</a></div>
-            <p class="work-limit">{vi ? "Bắt buộc review độc lập trước khi dùng kết luận. Không tự sửa nội dung hoặc bảo đảm ranking." : "Independent review is required before relying on conclusions. No automatic content edits or ranking guarantees."}</p>
-          </div>
-          <div class="work-copy"><p class="eyebrow">{vi ? "ĐẦU RA AUDIT" : "AUDIT OUTPUT"}</p><h3>{vi ? "Dẫn chứng trước, hành động sau." : "Evidence before action."}</h3><p>HTML · Markdown · CSV</p><p>{vi ? "Pilot từ URL công khai chấp nhận yêu cầu bằng tiếng Việt, tiếng Anh hoặc trộn cả hai. Chọn ngôn ngữ cho phần nhận định và các nhãn chính trong HTML." : "The public-URL pilot accepts Vietnamese, English, and mixed-language requests. Choose the language for findings and the main HTML report labels."}</p><div class="work-links"><a class="work-sub-link" href={codex + "#content-search-audit-pilot"}>{vi ? "Pilot trên Codex" : "Codex pilot"}</a><a class="work-sub-link" href={claude + "#content-search-audit-pilot"}>{vi ? "Pilot trên Claude Code" : "Claude Code pilot"}</a></div></div>
-        </article>
-        <article class="work-card" id="enterprise-landing-page">
-          <div class="work-copy">
-            <span class="status-pill status-candidate">{vi ? "BẢN ĐÁNH GIÁ" : "EVALUATION CANDIDATE"} · {enterpriseLandingPilot.version}</span>
-            <h3>Enterprise Landing Page</h3>
-            <p>{vi ? "Thiết kế và dựng landing page theo thương hiệu doanh nghiệp. Nhập brief bằng tiếng Việt hoặc tiếng Anh, nhận trang preview cùng hồ sơ Markdown và JSON để duyệt." : "Design and build a customer-branded landing page. Brief the skill in English or Vietnamese and get a preview with a Markdown and JSON handoff for review."}</p>
-            <div class="work-links"><a class="work-link" href="#enterprise-landing-page-setup">{vi ? "Cài đặt và lấy prompt mẫu" : "Install and get a sample prompt"} <span aria-hidden="true">↗</span></a></div>
-          </div>
-          <div class="work-copy">
-            <h4>{vi ? "Từ brief đến trang có thể duyệt" : "From brief to a reviewable page"}</h4>
-            <p>{vi ? "Kết hợp hướng dẫn từ Copywriting, Taste Skill, Frontend Design, Hallmark và Impeccable. Chạy trên Codex và Claude Code." : "Combines guidance adapted from Copywriting, Taste Skill, Frontend Design, Hallmark and Impeccable. Runs on Codex and Claude Code."}</p>
-            <p class="work-limit">{vi ? "Đã thử dựng trang local và review trên cả hai host. Luồng chuyển đổi tích hợp và redesign trên repo có sẵn vẫn cần nghiệm thu." : "Local builds and reviews were tested on both hosts. Integrated conversion flows and redesigns in existing repositories still need evaluation."}</p>
-          </div>
-        </article>
-        <EnterpriseLandingSetup locale={locale} />
-        <AuditPilotSetup locale={locale} />
-        <ContentAuditEvidence locale={locale} />
-      </div>
-    </section>
+      <section class="container studio-briefs" id="briefs" aria-labelledby="studio-briefs-title">
+        <div class="studio-section-intro">
+          <h2 id="studio-briefs-title">Solution Skills</h2>
+          <a class="studio-directory-link" href={catalog}>{vi ? "Xem toàn bộ danh mục" : "Browse the catalog"} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="studio-dossiers" id="solutions">
+          {briefs.map((item) => (
+            <details class={`studio-dossier studio-dossier-${item.visual.kind}`} name="studio-brief">
+              <summary aria-labelledby={`studio-brief-${item.visual.kind}`}>
+                <span class="studio-sample-image">
+                  <img src={`/studio/3d/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
+                </span>
+                <span class="studio-sample-heading">
+                  <span id={`studio-brief-${item.visual.kind}`} class="studio-sample-title">{item.name}</span>
+                  <span class="studio-sample-meta">{item.title}</span>
+                </span>
+                <span class="studio-release">{item.release}</span>
+              </summary>
+              <div class="studio-dossier-content">
+                <div>
+                  <blockquote>{item.prompt}</blockquote>
+                  <p>{item.files}</p>
+                  {item.context && <p class="studio-context">{item.context}</p>}
+                  <div class="studio-brief-links">
+                    {item.visual.kind === "deck" && <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/solutions/problem-presentation.yaml">{vi ? "Xem manifest" : "View manifest"}</a>}
+                    <a href={codex + item.anchor}>Codex<span class="studio-visually-hidden">{` · ${item.name}`}</span></a>
+                    <a href={claude + item.anchor}>Claude Code<span class="studio-visually-hidden">{` · ${item.name}`}</span></a>
+                    {item.setup && <a href={item.setup}>{vi ? "Các bước cài" : "Installation steps"}<span class="studio-visually-hidden">{` · ${item.name}`}</span></a>}
+                  </div>
+                </div>
+                <figure>
+                  <a href={item.visual.file} aria-label={`${vi ? "Xem ảnh gốc" : "View full image"} · ${item.name}`}>
+                    <img src={item.visual.file} width={item.visual.width} height={item.visual.height}
+                      alt={item.visual.alt} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>{item.visual.caption}</figcaption>
+                </figure>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
 
-    <section class="practice-section" aria-labelledby="practice-title"><div class="container">
-      <div class="section-intro"><p class="section-eyebrow">03 / {vi ? "TỪ NGUỒN ĐẾN KẾT QUẢ" : "FROM SOURCE TO OUTPUT"}</p><h2 id="practice-title">{vi ? "Mỗi bước đều để lại dấu vết." : "Every step leaves a trail."}</h2><p>{vi ? "Upstream mới là ứng viên để xem xét, không tự động thay đổi Solution Skill đã phát hành." : "A new upstream revision is reviewed as a candidate; it does not silently change an existing release."}</p></div>
-      <div class="practice-grid"><div><span>01 / {vi ? "CHỌN" : "SELECT"}</span><p>{vi ? "Pin revision và kiểm tra giấy phép." : "Pin revisions and review licenses."}</p></div><div><span>02 / {vi ? "GHÉP" : "COMPOSE"}</span><p>{vi ? "Định nghĩa trình tự và đầu ra." : "Define sequence and output."}</p></div><div><span>03 / {vi ? "KIỂM TRA" : "VERIFY"}</span><p>{vi ? "Ghi lại bằng chứng và giới hạn." : "Record evidence and limits."}</p></div></div>
-      <WorkflowDiagram locale={locale} />
-    </div></section>
-
-    <section class="integration-section" id="install" aria-labelledby="integration-title"><div class="container">
-      <div class="section-intro integration-intro"><p class="section-eyebrow">04 / {vi ? "TÍCH HỢP VÀ SỬ DỤNG" : "INSTALL AND USE"}</p><h2 id="integration-title">{vi ? "Đưa skill vào" : "Bring a skill into"}<br /><em>{vi ? "project của bạn." : "your project."}</em></h2><p>{vi ? "Bắt đầu với codebase-onboarding 1.1.0. Problem-presentation 0.1.0 có thể thử riêng nhưng vẫn là ứng viên đánh giá." : "Start with codebase-onboarding 1.1.0. Problem-presentation 0.1.0 can be tried separately but remains an evaluation candidate."}</p></div>
-      <div class="integration-layout">
-        <ol class="integration-steps">
-          <li><span>01</span><div><h3>{vi ? "Chọn Solution Skill" : "Choose a Solution Skill"}</h3><p>{vi ? "Xem trạng thái phát hành và manifest trước khi cài. Một Solution Skill mang theo các thành phần đã khóa phiên bản." : "Read its release status and manifest before installing. A Solution Skill bundles its pinned components."}</p></div></li>
-          <li><span>02</span><div><h3>{vi ? "Build và kiểm tra digest" : "Build and verify the digest"}</h3><p>{vi ? "Clone NKSkills từ GitHub, build gói từ source và dùng digest mà lệnh build trả về. Hiện chưa có archive tải trực tiếp." : "Clone NKSkills from GitHub, build from source, and use the digest printed by the build. A direct-download archive is not published yet."}</p></div></li>
-          <li><span>03</span><div><h3>{vi ? "Cài vào project rồi gọi skill" : "Install in your project, then invoke"}</h3><p>{vi ? "Chọn Codex hoặc Claude Code khi cài. Mở project đích trong AI host, gọi skill và kiểm tra đầu ra trước khi sử dụng." : "Select Codex or Claude Code at install time. Open the target project in that host, invoke the skill, and review its output."}</p></div></li>
+      <section class="studio-adoption container studio-section" aria-labelledby="studio-adoption-title">
+        <h2 id="studio-adoption-title">{vi ? "Thử với việc đội bạn đang làm" : "Start with work your team already does"}</h2>
+        <ol>
+          <li><strong>{vi ? "Chọn phạm vi vừa đủ" : "Start with a bounded task"}</strong></li>
+          <li><strong>{vi ? "Chốt đầu ra để duyệt" : "Agree on the handoff"}</strong></li>
+          <li><strong>{vi ? "Đọc bằng chứng trước khi áp dụng" : "Review the evidence before using it"}</strong></li>
         </ol>
-        <aside class="integration-panel">
-          <span class="integration-panel-label">CODEX / CLAUDE CODE</span>
-          <h3>{vi ? "Chọn môi trường bạn đang dùng." : "Choose the host you use."}</h3>
-          <p>{vi ? "Mỗi hướng dẫn có lệnh build, cài vào repository và cú pháp gọi skill cho đúng môi trường." : "Each guide includes the build and project install commands, plus the right skill invocation for that host."}</p>
-          <div class="integration-actions"><a class="button" href={codex}>{vi ? "Cài cho Codex" : "Install for Codex"} <span aria-hidden="true">↗</span></a><a href={claude}>{vi ? "Cài cho Claude Code" : "Install for Claude Code"} <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="studio-packages" id="packages" aria-labelledby="studio-packages-title">
+        <div class="container studio-section">
+          <div class="studio-section-intro">
+            <h2 id="studio-packages-title">{vi ? "Chọn phạm vi sử dụng" : "Choose who will use it"}</h2>
+          </div>
+          <div class="studio-package-table">
+            <article>
+              <h3>{vi ? "Gói cá nhân" : "Individual package"}</h3>
+              <a href="#install">{vi ? "Chọn hướng dẫn cài" : "Choose an install guide"}</a>
+            </article>
+            <article>
+              <h3>{vi ? "Gói doanh nghiệp" : "Business package"}</h3>
+              <a href={catalog}>{vi ? "Đối chiếu phiên bản và phạm vi" : "Compare versions and scope"}</a>
+            </article>
+          </div>
+          <p class="studio-order-status packages-note">{vi ? "Giá và kênh đặt mua chưa công bố." : "Pricing and ordering details are pending."}</p>
+        </div>
+      </section>
+      <section class="container studio-section studio-install integration-section" id="install" aria-labelledby="studio-install-title">
+        <h2 id="studio-install-title">{vi ? "Cài đặt và chạy lần đầu" : "Install in the host you use"}</h2>
+        <div class="studio-install-links">
+          <a class="button" href={codex}>{vi ? "Cài cho Codex" : "Install for Codex"}</a>
+          <a class="button" href={claude}>{vi ? "Cài cho Claude Code" : "Install for Claude Code"}</a>
+        </div>
+      </section>
+      <section id="try-it" class="container studio-section learning-grid" aria-labelledby="try-title">
+        <div class="learning-info" id="how-it-works">
+          <h3 id="try-title">{vi ? "Thử Codebase Onboarding" : "Try Codebase Onboarding"}</h3>
+          <p>{vi ? "Cũng có: Problem Presentation 0.1.0 (bản đánh giá)." : "Also available: Problem Presentation 0.1.0 (evaluation)."}</p>
+          <WorkflowDiagram locale={locale} />
+        </div>
+        <PromptPicker locale={locale} />
+      </section>
+
+    <section class="setup-band" aria-labelledby="setup-title">
+      <div class="container studio-section">
+        <header class="studio-section-intro">
+          <h2 id="setup-title">{vi ? "Hướng dẫn theo từng skill" : "Setup and evidence by skill"}</h2>
+          <p><a class="text-link" href="#content-audit-setup">{vi ? "Cài pilot audit" : "Audit pilot setup"}</a></p>
+        </header>
+        <details class="setup-disclosure">
+          <summary>{vi ? "Content Search Audit · Cài đặt và pilot" : "Content Search Audit · Setup and pilot"}</summary>
+          <AuditPilotSetup locale={locale} />
+        </details>
+        <details class="setup-disclosure">
+          <summary>{vi ? "Content Search Audit · Nguồn và kiểm chứng" : "Content Search Audit · Sources and verification"}</summary>
+          <ContentAuditEvidence locale={locale} />
+        </details>
+        <details class="setup-disclosure">
+          <summary>{vi ? "Enterprise Landing Page · Cài đặt và prompt" : "Enterprise Landing Page · Setup and prompts"}</summary>
+          <EnterpriseLandingSetup locale={locale} />
+        </details>
+        <aside class="design-practice" aria-label={vi ? "Quy trình thiết kế đề xuất" : "Recommended design practice"}>
+          <p><strong>Taste Skill + Impeccable</strong> <span>{vi ? "· Quy trình đề xuất" : "· Recommended practice"}</span></p>
+          <p>{vi ? "Dùng Taste Skill để định hướng thị giác và Impeccable để rà soát thiết kế. Cặp này chưa là Solution Skill riêng." : "Use Taste Skill for art direction and Impeccable for design review. The pair is not a Solution Skill on its own."}</p>
         </aside>
       </div>
-    </div></section>
-
-    <section class="try-section" id="try-it" aria-labelledby="try-title"><div class="container">
-      <div class="try-heading"><div><p class="section-eyebrow">05 / {vi ? "DÙNG THỬ" : "TRY IT"}</p><h2 id="try-title">{vi ? "Bắt đầu bằng" : "Start with"}<br /><em>{vi ? "một prompt." : "one prompt."}</em></h2></div><p>{vi ? "Chọn Codex hoặc Claude Code, xem prompt rồi sao chép. Cài skill từ GitHub và chuẩn bị CodeGraph trước khi chạy." : "Choose Codex or Claude Code, review the prompt, then copy. Install the skill from GitHub and prepare CodeGraph before running it."}</p></div>
-      <PromptPicker locale={locale} />
-      <div class="setup-links"><strong>{vi ? "Cần cài đặt trước?" : "Need to set up first?"}</strong><a href={codex}>{vi ? "Hướng dẫn Codex" : "Codex guide"} ↗</a><a href={claude}>{vi ? "Hướng dẫn Claude Code" : "Claude Code guide"} ↗</a></div>
-    </div></section>
-
-    <section class="catalog-section container" aria-labelledby="catalog-title">
-      <div class="catalog-copy"><p class="section-eyebrow">06 / {vi ? "DANH MỤC" : "THE CATALOG"}</p><h2 id="catalog-title">{vi ? "Tuyển chọn có" : "Curation with"}<br /><em>{vi ? "nguồn gốc." : "provenance."}</em></h2><p>{vi ? "Nguồn công khai, phiên bản và giấy phép được theo dõi riêng. Một skill xuất hiện trong catalog không có nghĩa là đã nằm trong bản phát hành thương mại." : "Public sources, revisions, and licenses are tracked separately. A catalog entry is not itself a commercial release."}</p><a class="button catalog-button" href={catalog}>{vi ? "Mở toàn bộ danh mục" : "Explore the full catalog"} <span aria-hidden="true">↗</span></a></div>
-      <div class="catalog-list"><div><span>01 / UPSTREAM</span><strong>hallmark</strong><small>{vi ? "Trong codebase onboarding" : "In codebase onboarding"}</small></div><div><span>02 / UPSTREAM</span><strong>diagram-design</strong><small>{vi ? "Trong ứng viên problem presentation" : "In problem presentation candidate"}</small></div><div><span>03 / AUTHORING</span><strong>frontend-design + copywriting + design-taste-frontend</strong><small>{vi ? "Dùng để biên soạn website này" : "Used to author this website"}</small></div><div><span>04 / {vi ? "QUY TRÌNH ĐỀ XUẤT" : "RECOMMENDED PRACTICE"}</span><strong>Taste Skill + Impeccable</strong><small>{vi ? "Hướng thị giác → rà soát thiết kế; chưa là Solution Skill" : "Art direction → design review; not a Solution Skill"}</small></div><div class="catalog-list-end"><span>+</span><strong>{vi ? "Nguồn, commit, giấy phép" : "Sources, commits, licenses"}</strong><a href={catalog} aria-label={vi ? "Mở danh mục" : "Open catalog"}>↗</a></div></div>
     </section>
 
-    <section class="security-section" id="security" aria-labelledby="security-title"><div class="container">
-      <div class="security-heading"><div><p class="section-eyebrow">07 / {vi ? "NGUỒN BẢO MẬT" : "SECURITY SOURCES"}</p><h2 id="security-title">{vi ? "Đúng câu hỏi." : "The right question."}<br /><em>{vi ? "Đúng công cụ." : "The right skill."}</em></h2></div><p>{vi ? "Các public skills được khóa commit cho các công việc bảo mật khác nhau. Đây là nguồn đang theo dõi, chưa phải Solution Skill đã phát hành." : "Commit-pinned public skills cover different security tasks. These are tracked sources, not a released Solution Skill."}</p></div>
+    <section class="container studio-section security-section" id="security" aria-labelledby="security-title">
+      <header class="studio-section-intro">
+        <h2 id="security-title">{vi ? "Nguồn bảo mật công khai" : "Public security sources"}</h2>
+        <p class="security-footnote">{vi ? "Chưa có security Solution Skill để cài từ NKSkills." : "NKSkills has no installable security Solution Skill yet."} <a href={catalog + "#security-upstreams"}>{vi ? "Xem nguồn và giấy phép" : "View sources and licenses"} ↗</a></p>
+      </header>
       <div class="security-grid">
-        {securityUpstreams.map((item, index) => <article class="security-card"><div class="security-card-top"><span>{String(index + 1).padStart(2, "0")} / {item.role}</span><span>{vi ? "UPSTREAM ĐANG THEO DÕI" : "TRACKED UPSTREAM"}</span></div><p class="security-provider">{item.provider}</p><h3>{item.id}</h3><p class="security-description">{item[locale]}</p><a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`}>{vi ? "Xem nguồn đã khóa phiên bản" : "View pinned source"} <span aria-hidden="true">↗</span></a></article>)}
+        {securityUpstreams.map((item) => (
+          <article class="security-card">
+            <p>{item.provider} · {vi ? "Upstream đang theo dõi" : "Tracked upstream"}</p>
+            <h3>{item.id}</h3>
+            <a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`}>{vi ? "Xem nguồn đã khóa phiên bản" : "View pinned source"} <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
       </div>
-      <p class="security-footnote">{vi ? "Phạm vi, giấy phép và điều kiện chạy được ghi rõ trong hồ sơ từng nguồn. Chưa có security Solution Skill để cài từ NKSkills." : "Scope, licenses, and runtime prerequisites are recorded per source. NKSkills has no installable security Solution Skill yet."} <a href={`${catalog}#security-upstreams`}>{vi ? "Xem trong danh mục" : "See catalog details"} ↗</a></p>
-    </div></section>
+    </section>
 
-    <section class="faq-section container" aria-labelledby="faq-title"><div><p class="section-eyebrow">08 / FAQ</p><h2 id="faq-title">{vi ? "Cần biết trước" : "Good to know"}<br /><em>{vi ? "khi bắt đầu." : "before you start."}</em></h2></div><div class="faq-list">
-      <details><summary>{vi ? "NKSkills hỗ trợ môi trường nào?" : "Which hosts are supported?"}</summary><p>{vi ? "Codex và Claude Code. Mỗi môi trường có hướng dẫn cài đặt riêng." : "Codex and Claude Code. Each host has its own installation guide."}</p></details>
-      <details><summary>{vi ? "Upstream mới có tự cập nhật vào Solution Skill không?" : "Do upstream updates change a Solution Skill automatically?"}</summary><p>{vi ? "Không. Chúng tôi theo dõi nguồn, kiểm tra bản mới rồi mới quyết định có phát hành phiên bản Solution Skill mới hay không." : "No. We track sources, review new versions, then decide whether to issue a new Solution Skill release."}</p></details>
-      <details><summary>{vi ? "Problem presentation đã sẵn sàng thương mại chưa?" : "Is problem presentation commercially ready?"}</summary><p>{vi ? "Chưa. Bản 0.1.0 là ứng viên đánh giá; cổng phát hành thương mại vẫn mở." : "No. Version 0.1.0 is an evaluation candidate, and the commercial release gate remains open."}</p></details>
-      <details><summary>{vi ? "Prompt có tự sửa code của tôi không?" : "Will the prompt change my code?"}</summary><p>{vi ? "Prompt yêu cầu báo cáo trong chat trước và hỏi trước khi truy cập hệ thống ngoài hoặc ghi artifact. Nếu thiếu điều kiện chạy, AI phải dừng trước khi cài công cụ, tạo index hoặc sửa file." : "The prompt asks for findings in chat first and approval before external access or artifact writes. If prerequisites are missing, the AI must stop before installing tools, indexing, or editing files."}</p></details>
-    </div></section>
-
-    <section class="closing-section"><div class="closing-inner"><p class="section-eyebrow">NKSKILLS / CODEBASE ONBOARDING</p><h2>{vi ? "Hiểu rõ hệ thống." : "Understand the system."}<br /><em>{vi ? "Rồi hãy thay đổi nó." : "Then change it."}</em></h2><p>{vi ? "Bắt đầu với workflow có dẫn chứng cho Codex hoặc Claude Code." : "Begin with a source-backed workflow for Codex or Claude Code."}</p><div><a class="button closing-button" href="#try-it">{vi ? "Lấy prompt dùng thử" : "Get the starter prompt"} <span aria-hidden="true">↗</span></a><a class="closing-link" href={solution}>{vi ? "Xem giải pháp" : "Explore solution"} ↗</a></div></div></section>
-  </div>
+    <script is:inline src="/scripts/studio-prompt.js" defer></script>
+    <script is:inline src="/scripts/open-setup.js" defer></script>
 </Base>

@@ -26,7 +26,7 @@ test("selected locale and host always match the visible copied prompt", async ({
     });
   });
   await page.getByRole("button", { name: "Copy prompt" }).click();
-  await expect(page.getByRole("status")).toContainText("copied");
+  await expect(page.locator("[data-copy-status]")).toContainText("copied");
   const copied = await page.evaluate(
     () => (window as Window & { copied?: string }).copied,
   );
@@ -44,7 +44,7 @@ test("clipboard denial leaves prompt visible for manual copying", async ({
     });
   });
   await page.getByRole("button", { name: "Sao chép prompt" }).click();
-  await expect(page.getByRole("status")).toContainText("thủ công");
+  await expect(page.locator("[data-copy-status]")).toContainText("thủ công");
   await expect(page.getByLabel("Prompt đã chọn")).toHaveValue(
     /\$codebase-onboarding-c4/,
   );
@@ -63,15 +63,15 @@ test("host choices support arrow-key navigation", async ({ page }) => {
   );
 });
 
-test("selected pills glide and respect reduced motion", async ({ page }) => {
+test("prompt choices transition and respect reduced motion", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/en/");
   const host = page.locator('[data-choice-group="host"]');
   const language = page.locator('[data-choice-group="locale"]');
-  const duration = await host.evaluate(
-    (group) => getComputedStyle(group, "::before").transitionDuration,
-  );
-  expect(duration).toBe("0.22s");
+  const choice = host.getByRole("button", { name: "Claude Code" });
+  await expect(choice).toHaveCSS("transition-duration", "0.18s, 0.18s");
 
   await page.getByRole("button", { name: "Claude Code", exact: true }).click();
   await expect(host).toHaveAttribute("data-active-index", "1");
@@ -82,8 +82,5 @@ test("selected pills glide and respect reduced motion", async ({ page }) => {
   );
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const reducedDuration = await host.evaluate(
-    (group) => getComputedStyle(group, "::before").transitionDuration,
-  );
-  expect(reducedDuration).toBe("1e-05s");
+  await expect(choice).toHaveCSS("transition-duration", "1e-05s");
 });

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "mode": "redesign",
+  "status": "preview",
+  "scope": {
+    "audience": "Cá nhân và đội ngũ đang đánh giá quy trình dùng trong Codex hoặc Claude Code.",
+    "offer": "Xem bản bàn giao, prompt và hướng dẫn cài của bốn workflow.",
+    "primaryAction": "Xem toàn bộ danh mục từ đầu danh sách hoặc mở một mục để xem đầu ra.",
+    "pageLocale": "vi, en",
+    "target": "Trang chủ, danh mục, giải pháp, hai hướng dẫn cài Codex và Claude Code, Studio VI/EN và trang 404."
+  },
+  "preview": "SITE_MODE=preview npm --prefix site run build, sau đó chạy python3 -m http.server 14328 --bind 127.0.0.1 --directory site/dist.",
+  "changes": [
+    "Đặt bộ chọn prompt Codex và Claude Code ở đầu trang.",
+    "Đặt thumbnail, công việc và trạng thái phát hành trong từng hàng. Chỉ mở ảnh lớn khi mở mẫu.",
+    "Tham khảo cách đưa hành động kỹ thuật lên đầu trang và quét danh mục của https://www.ui-skills.com/.",
+    "Đưa giao diện Studio về trang chủ chính và dùng chung Base, typography, màu và thành phần tương tác cho các trang con.",
+    "Tạo bốn hình 3D nguyên bản và dùng chung giữa danh mục, trang chủ và trang giải pháp.",
+    "Đồng bộ nền trắng, chữ đen, viền xám, font Inter và cột đọc hẹp trên các loại trang.",
+    "Thu cột đọc còn 768px, đặt lựa chọn host cùng hàng với tiêu đề audit và bỏ nút quảng bá ở đầu trang."
+  ],
+  "claims": [
+    {
+      "wording": "Có hướng dẫn cài các workflow trên Codex hoặc Claude Code.",
+      "source": "site/src/components/HostGuidePage.astro",
+      "disposition": "approved"
+    },
+    {
+      "wording": "Giá và kênh đặt mua.",
+      "disposition": "omitted"
+    }
+  ],
+  "assetExceptions": [
+    "Audit là ảnh thử nghiệm với dữ liệu giả lập từ docs/research/content-search-audit-trials/offline-012/artifacts/codex/offline-review/report.html.",
+    "Codebase dùng tên tệp giả định. Mạch là thương hiệu giả định và ảnh công trình là ảnh minh họa được tạo.",
+    "Deck lấy từ docs/research/problem-presentation-solution-pilot/deck.html.",
+    "Bốn hình 3D là minh họa được tạo cho NKSkills, lưu tại site/public/brand/skills/."
+  ],
+  "checks": {
+    "brand-copy": {
+      "result": "pending",
+      "scope": "Ảnh, câu chữ và trạng thái sản phẩm trong preview.",
+      "evidence": ["site/src/components/StudioLanding.astro"],
+      "reason": "Chờ chủ sản phẩm duyệt bản xem trước.",
+      "nextAction": "Xác nhận nhãn mẫu, ảnh và thông điệp trước khi công bố."
+    },
+    "build": {
+      "result": "pass",
+      "scope": "Build local và tài nguyên gallery.",
+      "evidence": [
+        "SITE_MODE=preview npm --prefix site run build xuất 13 trang."
+      ]
+    },
+    "responsive": {
+      "result": "pass",
+      "scope": "320, 390, 768 và 1440 CSS px, cả VI và EN.",
+      "evidence": [
+        "Kiểm tra 48 tổ hợp loại trang, ngôn ngữ và chiều rộng trong Chrome."
+      ]
+    },
+    "accessibility": {
+      "result": "pass",
+      "scope": "Bàn phím, tiêu điểm điều khiển, văn bản thay thế cho ảnh và reduced motion.",
+      "evidence": [
+        "site/tests/studio.spec.ts",
+        "Danh mục và bộ chọn prompt hoạt động khi tắt JavaScript."
+      ]
+    },
+    "conversion": {
+      "result": "pass",
+      "scope": "CTA mở thư viện và link từ mẫu tới ảnh gốc hoặc hướng dẫn.",
+      "evidence": [
+        "site/tests/guides.spec.ts kiểm tra đường dẫn từ danh sách tới catalog trong cả hai ngôn ngữ.",
+        "site/tests/studio.spec.ts kiểm tra đổi host và clipboard với script-src self."
+      ]
+    },
+    "discoverability": {
+      "result": "pass",
+      "scope": "Metadata local preview.",
+      "evidence": [
+        "site/tests/locale-seo.test.ts kiểm tra canonical, hreflang và phân tách preview."
+      ]
+    },
+    "performance": {
+      "result": "pass",
+      "scope": "Tải ảnh ở local, gồm kích thước khai báo, WebP và lazy loading.",
+      "evidence": [
+        "site/src/components/StudioLanding.astro thể hiện kích thước và loading=lazy.",
+        "site/tests/studio.spec.ts xác nhận 4 thumbnail tải thành công."
+      ]
+    },
+    "privacy-release": {
+      "result": "pending",
+      "scope": "Bản preview local và điều kiện phát hành.",
+      "evidence": ["Tài nguyên WebP được phục vụ cùng origin local."],
+      "reason": "Chưa có quyết định phát hành cho bản Studio.",
+      "nextAction": "Chủ sản phẩm duyệt bản xem trước và xác nhận đích phát hành."
+    }
+  },
+  "actions": [
+    {
+      "owner": "Chủ sản phẩm",
+      "action": "Duyệt gallery và xác nhận giá, kênh đặt mua cùng phạm vi phát hành."
+    }
+  ],
+  "direction": {
+    "concept": "Danh mục chọn theo công việc có prompt để bắt đầu.",
+    "signature": "Hai khối bắt đầu dưới tiêu đề, tiếp theo là các hàng skill có thumbnail đơn sắc và trạng thái phát hành.",
+    "rationale": "Khách có thể tìm skill, kiểm tra đầu ra và mở hướng dẫn ngay từ trang đầu."
+  },
+  "browserEvidence": {
+    "target": "/vi/, /en/ và các route catalog, solution, Codex, Claude Code, Studio tương ứng.",
+    "environment": "Chrome headless qua Playwright, static preview local, chiều cao 900 CSS px.",
+    "viewports": {
+      "320": "Kiểm tra header, font, không tràn ngang, ảnh và đích của liên kết nội bộ trên cả sáu loại trang VI và EN.",
+      "390": "Kiểm tra header, font, không tràn ngang, ảnh và đích của liên kết nội bộ trên cả sáu loại trang VI và EN.",
+      "768": "Kiểm tra header, font, không tràn ngang, ảnh và đích của liên kết nội bộ trên cả sáu loại trang VI và EN.",
+      "1440": "Kiểm tra header, font, không tràn ngang, ảnh và đích của liên kết nội bộ trên cả sáu loại trang VI và EN."
+    },
+    "motion": {
+      "default": "Bộ chọn prompt và mục chi tiết cập nhật trực tiếp.",
+      "reduced": "Đổi host và mở mẫu hoạt động với prefers-reduced-motion."
+    }
+  }
+}

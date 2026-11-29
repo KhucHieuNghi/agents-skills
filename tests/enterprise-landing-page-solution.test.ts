@@ -13,7 +13,7 @@ const directory = join("skills", id);
 it("locks one installable skill and maps adapted guidance to pinned sources", async () => {
   const manifest = await loadIndexedSolution("catalog.yaml", id);
   expect(manifest.entrypoint).toBe(id);
-  expect(manifest.version).toBe("0.2.0");
+  expect(manifest.version).toBe("0.3.0");
   expect(manifest.hosts).toEqual(["codex", "claude-code"]);
   expect(manifest.components).toEqual([
     { id, source: "bundled", digest: await digestTree(directory) },

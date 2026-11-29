@@ -66,6 +66,25 @@ continue using the `0.1.0` package until they support the new schema.
 See the [0.2.0 evaluation record](../research/enterprise-landing-page-evaluation-0.2.0.md)
 for archive hashes and test results.
 
+## Test the 0.3.0 candidate
+
+The `0.3.0` candidate adds a [visual system reference](../../skills/enterprise-landing-page/references/visual-system.md)
+with a type scale, action sizes, spacing, hero imagery and a 3D fallback
+rule, plus review thresholds applied during the refinement pass. The handoff
+schema is unchanged from `0.2.0`. Build it from the same checkout:
+
+```bash
+npm ci
+npm run build
+node dist/cli.js build-solution enterprise-landing-page --output build/enterprise-landing-page-0.3.0
+```
+
+Install the extracted archive with `install-solution` and the release digest
+printed by the build, once per host. The `0.3.0` build was installed into fresh
+projects for Codex and Claude Code and the project lock records the same
+component digest as the manifest. It has no published source revision, archive
+record or trial evidence yet, so treat it as an unreleased candidate.
+
 ## Evaluation before commercial distribution
 
 The [evaluation record](../research/enterprise-landing-page-evaluation.md)

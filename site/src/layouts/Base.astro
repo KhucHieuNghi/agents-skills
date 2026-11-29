@@ -1,10 +1,8 @@
 ---
 import "../styles/global.css";
 import "../styles/fonts.css";
-import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url";
-import frauncesVietnamese from "@fontsource-variable/fraunces/files/fraunces-vietnamese-full-normal.woff2?url";
-import sourceSansLatin from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
-import sourceSansVietnamese from "@fontsource-variable/source-sans-3/files/source-sans-3-vietnamese-wght-normal.woff2?url";
+import latin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import vietnamese from "@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2?url";
 import { seoLinks, type PageKind } from "../lib/routes.js";
 
 interface Props {
@@ -13,16 +11,19 @@ interface Props {
   description: string;
   pageKind?: PageKind;
   alternatePath?: string;
+  preview?: boolean;
 }
 
-const { locale, title, description, pageKind, alternatePath } = Astro.props;
+const { locale, title, description, pageKind, alternatePath, preview = false } = Astro.props;
+const isHome = pageKind === "home";
 const isVietnamese = locale === "vi";
 const home = isVietnamese ? "/vi/" : "/en/";
 const catalog = isVietnamese ? "/vi/catalog/" : "/en/catalog/";
-const solutionsLink = pageKind === "home" ? "#solutions" : `${catalog}#solutions`;
+const solutionsLink = isHome ? "#solutions" : `${catalog}#solutions`;
 const otherLocale = isVietnamese ? "en" : "vi";
 const otherPath = alternatePath ?? `/${otherLocale}/`;
-const seo = pageKind ? seoLinks(pageKind, locale, process.env.SITE_MODE, process.env.SITE_ORIGIN) : null;
+const preloads = isVietnamese ? [latin, vietnamese] : [latin];
+const seo = pageKind && !preview ? seoLinks(pageKind, locale, process.env.SITE_MODE, process.env.SITE_ORIGIN) : null;
 const image = seo ? `${new URL(seo.canonical).origin}/brand/og-${locale}.png` : `/brand/og-${locale}.png`;
 ---
 
@@ -31,14 +32,11 @@ const image = seo ? `${new URL(seo.canonical).origin}/brand/og-${locale}.png` : 
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FFFDFB" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="description" content={description} />
     {seo ? null : <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={frauncesLatin} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={sourceSansLatin} />
-    {isVietnamese && <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={frauncesVietnamese} />}
-    {isVietnamese && <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={sourceSansVietnamese} />}
+    {preloads.map((href) => <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={href} />)}
     {seo && <link rel="canonical" href={seo.canonical} />}
     {seo && Object.entries(seo.alternates).map(([language, href]) => <link rel="alternate" hreflang={language} href={href} />)}
     <meta property="og:type" content="website" />
@@ -49,18 +47,18 @@ const image = seo ? `${new URL(seo.canonical).origin}/brand/og-${locale}.png` : 
     <title>{title}</title>
     <slot name="head" />
   </head>
-  <body class={pageKind === "home" ? "home-page" : undefined}>
+  <body class:list={{ studio: isHome }}>
     <a class="skip-link" href="#main-content">{isVietnamese ? "Đến nội dung chính" : "Skip to content"}</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={home} aria-label="NKSkills home">
+        <a class="brand" href={home} aria-label={isVietnamese ? "Trang chủ NKSkills" : "NKSkills home"}>
           <img src="/brand/nkskills-mark.svg" width="42" height="42" alt="" />
-          <span>NK<span>Skills</span></span>
+          <span>NKSkills</span>
         </a>
         <nav class="site-nav" aria-label={isVietnamese ? "Điều hướng chính" : "Main navigation"}>
           <a class="nav-optional" href={solutionsLink}>{isVietnamese ? "Giải pháp" : "Solutions"}</a>
-          <a class="nav-optional nav-catalog" href={catalog}>{isVietnamese ? "Danh mục" : "Catalog"}</a>
-          <a href={`${home}#try-it`}>{isVietnamese ? "Dùng thử" : "Try it"}</a>
+          <a class="nav-optional nav-catalog" href={catalog} aria-current={pageKind === "catalog" ? "page" : undefined}>{isVietnamese ? "Danh mục" : "Catalog"}</a>
+          <a class="nav-cta" href={isHome ? "#install" : `${home}#install`}>{isVietnamese ? "Cài đặt" : "Setup"}</a>
           <a class="language-link" href={otherPath} lang={otherLocale} aria-label={isVietnamese ? "Switch to English" : "Chuyển sang tiếng Việt"}>{isVietnamese ? "EN" : "VI"}</a>
         </nav>
       </div>
@@ -75,6 +73,7 @@ const image = seo ? `${new URL(seo.canonical).origin}/brand/og-${locale}.png` : 
         <div class="footer-links">
           <a href={catalog}>{isVietnamese ? "Danh mục" : "Catalog"}</a>
           <a href={solutionsLink}>{isVietnamese ? "Giải pháp" : "Solutions"}</a>
+          <a href={isHome ? "#packages" : `${home}#packages`}>{isVietnamese ? "Xem gói" : "View packages"}</a>
           <a href="https://github.com/KhucHieuNghi/agents-skills">GitHub</a>
           <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/releases/1.1.0.md">{isVietnamese ? "Bản phát hành" : "Release record"}</a>
           <a href="/licenses/README.txt">{isVietnamese ? "Giấy phép font" : "Font licenses"}</a>

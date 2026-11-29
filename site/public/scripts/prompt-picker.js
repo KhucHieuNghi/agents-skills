@@ -15,6 +15,7 @@ for (const picker of document.querySelectorAll("[data-prompt-picker]")) {
     if (!template) return;
     textarea.value = template.content.textContent?.trim() ?? "";
     status.textContent = "";
+    delete picker.dataset.copyFailed;
     for (const tab of picker.querySelectorAll("[data-choice]")) {
       const selected =
         tab.dataset.host === host || tab.dataset.locale === locale;
@@ -65,6 +66,7 @@ for (const picker of document.querySelectorAll("[data-prompt-picker]")) {
       copy.classList.add("copied");
       window.setTimeout(() => copy.classList.remove("copied"), 1400);
     } catch {
+      picker.dataset.copyFailed = "";
       textarea.focus();
       textarea.select();
       status.textContent = pageVi
