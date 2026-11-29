@@ -25,7 +25,8 @@ private workspace when it includes customer details. Each check records
 applicability, result, artifact or reproduction steps and scope. For redesigns
 capture the initial and final primary route when available.
 Use the [motion and responsive guide](motion-responsive.md) for viewport
-captures and motion modes. Pair axe or another available automated check
+captures and motion modes. Apply the review thresholds in the [visual system](visual-system.md) to the
+rendered route. Pair axe or another available automated check
 with keyboard and visual inspection. Name selectors or page locations
 for reproducible defects.
 

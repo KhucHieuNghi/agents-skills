@@ -53,7 +53,8 @@ and Impeccable guidance for branded campaign pages. It delivers a local preview
 and a Markdown and JSON handoff, with support for English and Vietnamese briefs.
 See the [installation and usage guide](docs/guides/enterprise-landing-page.md)
 for the evaluation criteria and owner decisions. This checkout also contains
-the [`0.2.0` public evaluation candidate manifest](solutions/enterprise-landing-page.yaml).
+the [`0.3.0` unreleased candidate manifest](solutions/enterprise-landing-page.yaml),
+which adds a visual system reference to the `0.2.0` public evaluation candidate.
 
 ## Content search audit
 

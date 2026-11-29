@@ -43,3 +43,6 @@ approved preview configuration before exposing them. A conversion measurement
 plan can describe event names, trigger, owner, and validation without collecting
 events. Add integration only when authorized and follow the customer's consent
 and data handling requirements.
+
+Apply the [visual system](visual-system.md) thresholds to the hero heading size,
+button height, hero visual and 3D fallback before refinement begins.
