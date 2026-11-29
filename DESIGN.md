@@ -69,10 +69,11 @@ navigation and metadata. Use the shared button and focus styles for actions.
 
 ## Page patterns
 
-- Home uses a 768px reading column and starts with the offer, a compact
-  audit prompt selector with selectable prompt text and host setup links. On
-  narrow screens the headline, description and actions precede the artwork. Release metadata sits inline
-  in each skill row, which opens output samples and setup links.
+- Home uses a 768px reading column. The opening pairs the offer with an
+  interactive audit prompt and setup links for Codex and Claude Code. On
+  narrow screens the prompt follows the headline and actions, then the 3D
+  artwork. Release metadata sits inline in each skill row, which opens output
+  samples and setup links.
 - Catalog uses a consistent row rhythm for solution and source records.
   Release status, immutable source revisions and licenses are visible.
 - Solution pages pair a description and installation links with an artwork

@@ -1,5 +1,25 @@
 # Taste Skill upstream review
 
+## Current authoring baseline
+
+The project installs Taste Skill 2.5.1 for Codex and Claude Code. The
+[source](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill)
+and the local install have the same skill-tree digest. The root MIT notice is
+unchanged. The installed asset library retains its upstream credits and asset
+licenses. The NKSkills website uses its existing brand artwork and interactive
+audit prompt. Catalog entry `design-taste-frontend-2-5-1` records the new
+authoring source. The original catalog entry matches the source referenced by
+the Enterprise Landing Page provenance lock.
+
+The upstream installer command is
+`npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"`.
+For a reproducible project install, use the `campaign-website` profile with the
+revision in `catalog.yaml`. Version 2.5.1 includes a Claude Code Stop hook.
+The installer's Gen scan rated the package Critical and its Socket scan
+reported zero alerts. The site review ran the browser checker explicitly.
+
+## Original 2.1.5 review
+
 Reviewed on 2026-10-31 for the Codex and Claude Code catalog. This record
 covers the current primary [Taste Skill repository](https://github.com/Leonxlnx/taste-skill)
 and the public [website](https://www.tasteskill.dev/). The website still

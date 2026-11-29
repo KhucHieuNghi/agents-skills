@@ -19,7 +19,7 @@ sources:
     revision: 365b412152b9542499ca1439426f7fc3cc92bb65
   design-taste-frontend-upstream:
     reference: https://github.com/Leonxlnx/taste-skill.git
-    revision: 12af471f627f866411b4bd785b19646d3672784c
+    revision: 952435f63acece7d2fcb4b4d3c1786c1c43603e0
 upstreams:
   hallmark:
     repository: https://github.com/nutlope/hallmark.git
@@ -119,8 +119,18 @@ upstreams:
     license: MIT
     licenseFile: LICENSE
     attribution: Leonxlnx and Taste Skill contributors
-    localChanges: none
+    localChanges: Selected guidance adapted in enterprise-landing-page.
     topics: [design, frontend, website, app-ui, design-audit]
+  design-taste-frontend-2-5-1:
+    repository: https://github.com/Leonxlnx/taste-skill.git
+    revision: 952435f63acece7d2fcb4b4d3c1786c1c43603e0
+    skillPath: skills/taste-skill
+    digest: 628a182e90ef9e8f3ba03731081f0c6488e77a9aa6048c82a7b444fb990d4c38
+    license: MIT
+    licenseFile: LICENSE
+    attribution: Leonxlnx and Taste Skill contributors
+    localChanges: none
+    topics: [design, frontend, website, design-audit]
   impeccable:
     repository: https://github.com/pbakaus/impeccable.git
     revision: b7a89176e4e87422b40f98adabceb051dbb5448b
@@ -284,9 +294,9 @@ skills:
   design-taste-frontend:
     source: design-taste-frontend-upstream
     sourceSkillPath: skills/taste-skill
-    tags: [frontend, website, design-audit, app-ui]
-    summary: Applies source-backed art direction, a browser inspection loop, and separate page or app-screen rules.
-    suitableFor: [landing-page, website-redesign, design-audit, app-screen]
+    tags: [frontend, website, design-audit]
+    summary: Guides website art direction, product demonstrations, motion, and rendered browser inspection.
+    suitableFor: [landing-page, website-redesign, design-audit]
     notSuitableFor:
       [product-evidence, customer-research, customer-brand-verification]
 profiles:

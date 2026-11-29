@@ -59,7 +59,7 @@ they are not components of a customer-facing Solution Skill. The Marketing
 Skills and Taste Skill root MIT licenses are copied to
 [`docs/licenses/copywriting-MIT.txt`](licenses/copywriting-MIT.txt) and
 [`docs/licenses/design-taste-frontend-MIT.txt`](licenses/design-taste-frontend-MIT.txt).
-The Taste Skill [source folder](https://github.com/Leonxlnx/taste-skill/tree/12af471f627f866411b4bd785b19646d3672784c/skills/taste-skill)
+The Taste Skill 2.5.1 [source folder](https://github.com/Leonxlnx/taste-skill/tree/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill)
 is named `taste-skill`, while its declared and installed name is
 `design-taste-frontend`. The catalog's `sourceSkillPath` maps that source
 folder to the canonical install name for `campaign-website`; the raw upstream
