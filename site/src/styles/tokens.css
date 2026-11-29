@@ -3,11 +3,11 @@
   --font-ui: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-code: ui-monospace, monospace;
-  --ink: #151515;
+  --ink: #0a0a0a;
   --ink-soft: #757575;
   --canvas: #ffffff;
   --paper: #ffffff;
-  --action: #151515;
+  --action: #0a0a0a;
   --action-hover: #000000;
   --line: #ededed;
   --blush: #f5f5f5;
@@ -46,12 +46,12 @@
   --page-width: 760px;
   --wide-width: 760px;
   --gutter: 1.5rem;
-  --control-height: 2.5rem;
+  --control-height: 3rem;
 }
 
 @media (max-width: 640px) {
   :root {
     --gutter: 1rem;
-    --control-height: 2.75rem;
+    --control-height: 3rem;
   }
 }

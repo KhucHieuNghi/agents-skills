@@ -2,13 +2,13 @@
 version: alpha
 name: NKSkills
 colors:
-  primary: "#151515"
+  primary: "#0A0A0A"
   secondary: "#757575"
-  tertiary: "#151515"
+  tertiary: "#0A0A0A"
   neutral: "#FFFFFF"
   surface: "#FFFFFF"
   surface-muted: "#F5F5F5"
-  text: "#151515"
+  text: "#0A0A0A"
   text-muted: "#757575"
   border: "#EDEDED"
   on-tertiary: "#FFFFFF"

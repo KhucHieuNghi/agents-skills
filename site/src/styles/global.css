@@ -178,24 +178,34 @@ button {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--action);
   color: #fff;
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: var(--weight-medium);
+  letter-spacing: -0.01em;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease;
   text-align: center;
   text-decoration: none;
 }
 
 .nav-cta {
-  min-height: 36px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
 }
 
 .button:hover,
 .nav-cta:hover {
   background: var(--action-hover);
+}
+
+.button:active {
+  transform: scale(0.98);
 }
 
 .button:focus-visible {
@@ -284,4 +294,19 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Emphasis: strong black headings, quiet grey support text */
+h1,
+h2 {
+  color: #000;
+}
+
+h2 {
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.02em;
+}
+
+.site-nav a:not(.nav-cta) {
+  font-weight: var(--weight-medium);
 }
