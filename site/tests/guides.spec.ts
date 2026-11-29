@@ -1,5 +1,36 @@
 import { expect, test } from "@playwright/test";
 
+test("home links to both the directory and the package section", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  for (const locale of ["vi", "en"] as const) {
+    await page.goto(`/${locale}/`);
+    const directory = page.locator(".studio-directory-link");
+    await expect(directory).toHaveAttribute("href", `/${locale}/catalog/`);
+    await expect(
+      page.getByRole("contentinfo").getByRole("link", {
+        name: locale === "vi" ? "Xem gói" : "View packages",
+      }),
+    ).toHaveAttribute("href", "#packages");
+    await directory.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/${locale}/catalog/$`));
+    await page.goBack();
+    const packages = page.locator("#packages");
+    for (const name of locale === "vi"
+      ? ["Gói cá nhân", "Gói doanh nghiệp"]
+      : ["Individual package", "Business package"]) {
+      await expect(packages.getByRole("heading", { name })).toBeVisible();
+    }
+    await expect(packages.locator(".packages-note")).toContainText(
+      locale === "vi"
+        ? "kênh đặt mua chưa công bố"
+        : "ordering details are pending",
+    );
+  }
+});
+
 test("both host guides expose the correct invocation and source-build path", async ({
   page,
 }) => {
@@ -39,15 +70,17 @@ test("landing links each host to a complete installation guide", async ({
   await page.goto("/vi/#install");
   const section = page.locator(".integration-section");
   await expect(section.getByRole("heading", { level: 2 })).toContainText(
-    "Đưa skill vào",
+    "Cài đặt và chạy lần đầu",
   );
   await expect(
-    section.getByRole("link", { name: "Cài cho Codex" }),
+    section.getByRole("link", { name: /Cài cho Codex/ }),
   ).toHaveAttribute("href", "/vi/guides/codex/");
   await expect(
-    section.getByRole("link", { name: "Cài cho Claude Code" }),
+    section.getByRole("link", { name: /Cài cho Claude Code/ }),
   ).toHaveAttribute("href", "/vi/guides/claude-code/");
-  await expect(section).toContainText("Problem-presentation 0.1.0");
+  await expect(page.locator("#try-it")).toContainText(
+    "Problem Presentation 0.1.0",
+  );
 });
 
 test("landing has no horizontal page overflow at 320 and 390 pixels", async ({
@@ -61,7 +94,7 @@ test("landing has no horizontal page overflow at 320 and 390 pixels", async ({
       content: document.documentElement.scrollWidth,
     }));
     expect(sizes.content).toBeLessThanOrEqual(sizes.viewport);
-    await expect(page.locator(".hero-primary")).toBeVisible();
+    await expect(page.locator(".studio-start")).toBeVisible();
   }
 });
 

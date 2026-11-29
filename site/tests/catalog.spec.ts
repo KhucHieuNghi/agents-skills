@@ -31,21 +31,14 @@ test("landing lists the presentation candidate with its release status", async (
 }) => {
   for (const locale of ["en", "vi"]) {
     await page.goto(`/${locale}/#solutions`);
-    const candidate = page.locator(".work-card-candidate").filter({
-      has: page.getByRole("heading", {
-        name: "Problem presentation",
-        exact: true,
-      }),
-    });
-    await expect(candidate.getByRole("heading", { level: 3 })).toHaveText(
-      "Problem presentation",
+    const candidate = page.locator(".studio-dossier-deck");
+    await expect(candidate.locator("summary")).toContainText(
+      "Problem Presentation",
     );
-    await expect(candidate.getByText("v0.1.0")).toBeVisible();
-    await expect(
-      candidate.getByText(
-        locale === "vi" ? "ỨNG VIÊN ĐÁNH GIÁ" : "EVALUATION CANDIDATE",
-      ),
-    ).toBeVisible();
+    await expect(candidate.locator("summary")).toContainText(
+      locale === "vi" ? "Bản đánh giá 0.1.0" : "Evaluation candidate 0.1.0",
+    );
+    await candidate.locator("summary").click();
     await expect(
       candidate.getByRole("link", {
         name: locale === "vi" ? "Xem manifest" : "View manifest",
@@ -169,12 +162,12 @@ test("landing presents Taste and Impeccable as a recommended practice", async ({
 }) => {
   for (const locale of ["en", "vi"]) {
     await page.goto(`/${locale}/`);
-    const row = page.locator(".catalog-list > div").filter({
+    const row = page.locator(".design-practice").filter({
       hasText: "Taste Skill + Impeccable",
     });
     await expect(row).toBeVisible();
     await expect(row).toContainText(
-      locale === "vi" ? "QUY TRÌNH ĐỀ XUẤT" : "RECOMMENDED PRACTICE",
+      locale === "vi" ? "Quy trình đề xuất" : "Recommended practice",
     );
     await expect(row).toContainText(
       locale === "vi" ? "chưa là Solution Skill" : "not a Solution Skill",

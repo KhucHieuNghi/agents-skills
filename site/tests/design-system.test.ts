@@ -18,12 +18,16 @@ const css = readFileSync(
   new URL("../src/styles/tokens.css", import.meta.url),
   "utf8",
 );
-const cssTokens = new Map(
-  [...css.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((match) => [
-    match[1],
-    match[2].trim(),
-  ]),
-);
+const readTokens = (scope: string) =>
+  new Map(
+    [...scope.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((match) => [
+      match[1],
+      match[2].trim(),
+    ]),
+  );
+const cssTokens = readTokens(css);
+const family = (value: string | undefined) =>
+  value?.replaceAll('"', "").replaceAll(/\s+/g, " ").trim();
 
 describe("NKSkills DESIGN.md contract", () => {
   it("keeps shared color roles synchronized with the site tokens", () => {
@@ -35,14 +39,13 @@ describe("NKSkills DESIGN.md contract", () => {
       surface: "paper",
       "surface-muted": "blush",
       border: "line",
-      rose: "rose",
-      sky: "sky",
-      apricot: "apricot",
       "action-hover": "action-hover",
       "blush-field": "blush-field",
       "sky-field": "sky-field",
       "apricot-field": "apricot-field",
       "candidate-ink": "candidate-ink",
+      "code-surface": "code-surface",
+      "code-ink": "code-ink",
     };
 
     for (const [role, token] of Object.entries(roles)) {
@@ -53,9 +56,6 @@ describe("NKSkills DESIGN.md contract", () => {
   });
 
   it("keeps font families and the common card radius synchronized", () => {
-    const family = (value: string | undefined) =>
-      value?.replaceAll('"', "").replaceAll(/\s+/g, " ").trim();
-
     expect(family(cssTokens.get("font-display"))).toBe(
       design.typography["headline-lg"].fontFamily,
     );

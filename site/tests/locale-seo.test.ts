@@ -77,7 +77,7 @@ describe("built bilingual search surface", () => {
     expect(() =>
       readFileSync(new URL("../dist/sitemap.xml", import.meta.url)),
     ).toThrow();
-    expect(vietnamese).toContain("Nhiều skills.");
+    expect(vietnamese).toContain("Chọn skill theo việc bạn cần làm.");
   });
 
   it("emits indexable production URLs for each locale and page", () => {
@@ -113,18 +113,17 @@ describe("built bilingual search surface", () => {
     const catalog = parse(
       readFileSync(new URL("../../catalog.yaml", import.meta.url), "utf8"),
     );
-    const count = String(Object.keys(catalog.solutions).length).padStart(
-      2,
-      "0",
-    );
+    const count = Object.keys(catalog.solutions).length;
     for (const locale of ["en", "vi"] as const) {
       const home = page(`/${locale}/`);
-      expect(home).toContain(`<strong>${count}</strong> Solution Skills`);
+      expect(
+        home.match(/<details class="studio-dossier studio-dossier-/g),
+      ).toHaveLength(count);
       expect(home).toContain(
-        `<strong>02</strong> ${locale === "vi" ? "ứng viên đánh giá" : "evaluation candidates"}`,
+        locale === "vi" ? "Bản đánh giá 0.1.0" : "Evaluation candidate 0.1.0",
       );
       expect(page(`/${locale}/catalog/`)).toContain(
-        `${count} <span>Solution Skills</span>`,
+        `${String(count).padStart(2, "0")} <span>Solution Skills</span>`,
       );
       expect(page(`/${locale}/catalog/`)).toContain(
         'id="enterprise-landing-page"',

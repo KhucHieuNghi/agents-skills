@@ -1,0 +1,326 @@
+/* Landing v2: large hero, 3D accent and card-style skill list.
+   Loaded after landing.css so the hero and skill list override it. */
+
+.lp-wide {
+  width: min(var(--wide-width), calc(100% - clamp(2rem, 6vw, 5rem)));
+  margin-inline: auto;
+}
+
+.nav-cta {
+  min-height: 40px !important;
+  padding-inline: 1rem;
+  border-radius: 10px;
+  background: var(--action);
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-nav a.nav-cta:hover,
+.site-nav a.nav-cta[aria-current="page"] {
+  background: var(--action-hover);
+  color: #fff;
+  text-decoration: none;
+}
+
+.studio-cover.lp-wide {
+  padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.lp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.lp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--action-hover);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.studio-cover .lp-hero-copy h1 {
+  margin-top: 1.5rem;
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  font-weight: 650;
+  line-height: 1.03;
+  letter-spacing: -0.042em;
+}
+
+.studio-cover .lp-hero-copy > p.lp-lead {
+  max-width: 36ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.lp-button {
+  min-height: 52px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.button:focus-visible {
+  outline-color: var(--action);
+  outline-offset: 3px;
+}
+
+.lp-hero-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 65% 35%, #fff 0, transparent 55%),
+    linear-gradient(145deg, var(--accent-soft), #dfe2ff);
+  overflow: hidden;
+}
+
+.lp-hero-img,
+.lp-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lp-hero-img {
+  object-fit: contain;
+}
+
+.lp-hero-img.is-hidden {
+  visibility: hidden;
+}
+
+.studio-start.lp-start {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Skill list */
+.studio-briefs.lp-wide.studio-section {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.studio-briefs .studio-section-intro h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.studio-briefs .studio-dossiers {
+  display: grid;
+  gap: 0.9rem;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.studio-briefs .studio-dossier {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  overflow: hidden;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.studio-briefs .studio-dossier + .studio-dossier {
+  border-top: 1px solid var(--line);
+}
+
+.studio-briefs .studio-dossier:hover,
+.studio-briefs .studio-dossier[open] {
+  border-color: var(--accent-line);
+  box-shadow: 0 10px 30px -18px rgb(79 70 229 / 0.35);
+}
+
+.studio-briefs .studio-dossier summary {
+  grid-template-columns: clamp(72px, 9vw, 112px) minmax(0, 1fr) 14px;
+  gap: 0.5rem clamp(0.9rem, 2vw, 1.5rem);
+  min-height: 0;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem);
+}
+
+.studio-briefs .studio-dossier summary:hover,
+.studio-briefs .studio-dossier[open] summary {
+  background: transparent;
+}
+
+.studio-briefs .studio-sample-image {
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--accent-soft), #e3e6ff);
+}
+
+.studio-briefs .studio-sample-title {
+  font-size: clamp(1.1875rem, 2vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.studio-briefs .studio-sample-meta {
+  font-size: 1rem;
+}
+
+.studio-briefs .studio-release {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--action-hover);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.studio-briefs .studio-dossier-content {
+  padding: 0.5rem clamp(1rem, 2vw, 1.5rem) 1.5rem;
+}
+
+@media (max-width: 899px) {
+  .lp-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-hero-visual {
+    order: -1;
+    aspect-ratio: 16 / 11;
+  }
+
+  .studio-cover .lp-hero-copy h1 {
+    max-width: 16ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .lp-actions .lp-button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Lower sections share the wide frame and card language */
+.studio-adoption.container,
+.studio-install.container,
+#try-it.container,
+.studio-packages > .container,
+.setup-band > .container,
+.security-section.container {
+  width: min(var(--wide-width), calc(100% - clamp(2rem, 6vw, 5rem)));
+}
+
+.studio-adoption.container {
+  display: block;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.studio-adoption h2,
+.studio-packages h2,
+.studio-install h2 {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.studio-adoption ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.studio-adoption li {
+  position: relative;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  counter-increment: step;
+}
+
+.studio-adoption li::before {
+  content: counter(step);
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 1rem;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--action-hover);
+  font-weight: 650;
+}
+
+.studio-adoption li strong {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.studio-adoption li p {
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
+}
+
+.studio-packages {
+  border: 0;
+  background: #f7f7fb;
+}
+
+.studio-package-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  border: 0;
+}
+
+.studio-package-table article,
+.studio-package-table article + article {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.studio-install.container {
+  margin-block: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-radius: 28px;
+  background: linear-gradient(145deg, var(--accent-soft), #dfe2ff);
+}
+
+.studio-install .studio-install-links .button {
+  min-height: 52px;
+  padding-inline: 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .studio-adoption ol,
+  .studio-package-table {
+    grid-template-columns: 1fr;
+  }
+}

@@ -25,9 +25,12 @@ for (const locale of ["en", "vi"]) {
     page,
   }) => {
     for (const path of [`/${locale}/`, `/${locale}/catalog/`]) {
-      await page.goto(path);
+      await page.goto(`${path}#content-audit-evidence`);
       const section = page.locator("#content-audit-evidence");
       await expect(section).toBeVisible();
+      if (path === `/${locale}/`) {
+        await expect(section.locator("..")).toHaveAttribute("open", "");
+      }
       await page.setViewportSize({ width: 1280, height: 900 });
       await expect(section.locator(".evidence-columns")).toHaveCSS(
         "display",
@@ -41,12 +44,12 @@ for (const locale of ["en", "vi"]) {
       ).toBeGreaterThan(16);
       if (path === `/${locale}/`) {
         const card = await page
-          .locator("#solutions .work-card")
+          .locator("#solutions .studio-dossier")
           .last()
           .boundingBox();
         const evidence = await section.boundingBox();
-        expect(Math.abs(evidence!.x - card!.x)).toBeLessThan(2);
-        expect(Math.abs(evidence!.width - card!.width)).toBeLessThan(2);
+        expect(Math.abs(evidence!.x - card!.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(evidence!.width - card!.width)).toBeLessThanOrEqual(2);
       }
       await expect(section.locator(".source-list a")).toHaveCount(5);
       for (const source of skillSources) {

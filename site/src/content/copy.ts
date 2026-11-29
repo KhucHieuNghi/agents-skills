@@ -5,11 +5,10 @@ type Metadata = { title: string; description: string; heading: string };
 export const metadata: Record<Locale, Record<PageKind, Metadata>> = {
   en: {
     home: {
-      title:
-        "NKSkills | Versioned AI skill workflows for Codex and Claude Code",
+      title: "NKSkills | Workflows for Codex and Claude Code",
       description:
-        "Explore traceable Solution Skills for Codex and Claude Code: onboarding, official content audits requiring review, and a presentation candidate.",
-      heading: "Many skills. One outcome.",
+        "Choose an AI skill for yourself or your team. Browse example briefs, deliverables, and setup for Codex and Claude Code.",
+      heading: "Find a skill for the work at hand.",
     },
     catalog: {
       title: "Skill catalog | NKSkills",
@@ -38,11 +37,10 @@ export const metadata: Record<Locale, Record<PageKind, Metadata>> = {
   },
   vi: {
     home: {
-      title:
-        "NKSkills | AI skill workflow có phiên bản cho Codex và Claude Code",
+      title: "NKSkills | Quy trình cho Codex và Claude Code",
       description:
-        "Khám phá Solution Skills có thể truy vết nguồn cho Codex và Claude Code: onboarding, content audit chính thức có review bắt buộc và presentation đang đánh giá.",
-      heading: "Nhiều skills. Một kết quả.",
+        "Chọn AI Skill cho cá nhân hoặc đội ngũ. Xem yêu cầu mẫu, đầu ra và cách cài từng workflow cho Codex hoặc Claude Code.",
+      heading: "Chọn skill theo việc bạn cần làm.",
     },
     catalog: {
       title: "Danh mục skill | NKSkills",
