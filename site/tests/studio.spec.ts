@@ -41,7 +41,7 @@ test("standalone landing switches language and opens briefs with the keyboard", 
   await page
     .getByRole("link", { name: "Switch to English", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/en\/studio\/$/);
+  await page.waitForURL(/\/en\/studio\/$/, { waitUntil: "load" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "the work at hand",
   );

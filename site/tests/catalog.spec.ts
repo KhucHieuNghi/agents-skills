@@ -184,7 +184,7 @@ test("catalog is reachable from mobile navigation without horizontal overflow", 
     .getByRole("navigation", { name: "Điều hướng chính" })
     .getByRole("link", { name: "Danh mục" })
     .click();
-  await expect(page).toHaveURL(/\/vi\/catalog\/$/);
+  await page.waitForURL(/\/vi\/catalog\/$/, { waitUntil: "load" });
   const sizes = await page.evaluate(() => ({
     viewport: innerWidth,
     content: document.documentElement.scrollWidth,
