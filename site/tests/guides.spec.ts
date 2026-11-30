@@ -69,8 +69,8 @@ test("landing links each host to a complete installation guide", async ({
 }) => {
   await page.goto("/vi/#install");
   const section = page.locator(".integration-section");
-  await expect(section.getByRole("heading", { level: 2 })).toContainText(
-    "Cài đặt và chạy lần đầu",
+  await expect(section.getByRole("heading", { level: 3 })).toContainText(
+    "Cài skill cho Codex và Claude Code",
   );
   await expect(
     section.getByRole("link", { name: /Cài cho Codex/ }),

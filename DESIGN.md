@@ -3,13 +3,13 @@ version: alpha
 name: NKSkills
 colors:
   primary: "#0A0A0A"
-  secondary: "#626262"
+  secondary: "#535353"
   tertiary: "#0A0A0A"
   neutral: "#FFFFFF"
   surface: "#FFFFFF"
   surface-muted: "#F5F5F5"
   text: "#0A0A0A"
-  text-muted: "#626262"
+  text-muted: "#535353"
   border: "#EDEDED"
   on-tertiary: "#FFFFFF"
   action-hover: "#252525"
@@ -69,7 +69,7 @@ navigation and metadata. Use the shared button and focus styles for actions.
 
 ## Page patterns
 
-- Home uses a 768px reading column. The opening pairs the offer with an
+- Home uses a wider desktop grid and a 16px mobile gutter. The opening pairs the offer with an
   interactive audit prompt and setup links for Codex and Claude Code. On
   narrow screens the prompt follows the headline and actions, then the 3D
   artwork. Release metadata sits inline in each skill row, which opens output

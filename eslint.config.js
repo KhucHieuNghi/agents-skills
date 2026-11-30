@@ -13,6 +13,7 @@ export default tseslint.config(
       ".superpowers",
       ".taste-skill",
       ".agents/skills/design-taste-frontend",
+      "site/public/assets/moments",
       "**/.astro/**",
     ],
   },

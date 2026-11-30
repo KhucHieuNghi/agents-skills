@@ -18,7 +18,8 @@ const locales: Locale[] = ["en", "vi"];
       {locales.map((item) => <button type="button" data-choice data-locale={item} aria-pressed={item === locale ? "true" : "false"}>{item === "en" ? "English" : "Tiếng Việt"}</button>)}
     </div></div>
   </div>
-  <textarea id="starter-prompt" class="prompt-text" aria-label={vi ? "Prompt đã chọn" : "Selected prompt"} readonly spellcheck="false" rows="8">{promptFor(locale, "codex")}</textarea>
+  <label class="prompt-label" for="starter-prompt">{vi ? "Prompt đã chọn" : "Selected prompt"}</label>
+  <textarea id="starter-prompt" class="prompt-text" readonly spellcheck="false" rows="12">{promptFor(locale, "codex")}</textarea>
   <div class="picker-actions"><button class="button copy-button" type="button" data-copy>{vi ? "Sao chép prompt" : "Copy prompt"}</button><p class="copy-status" role="status" aria-live="polite" data-copy-status></p></div>
   {locales.map((item) => hosts.map((host) => <template data-prompt-locale={item} data-prompt-host={host}>{promptFor(item, host)}</template>))}
 </div>

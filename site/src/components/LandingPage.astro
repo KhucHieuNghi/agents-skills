@@ -112,34 +112,37 @@ const briefs = [
 
 <Base locale={locale} pageKind="home" title={copy.title}
   description={copy.description} alternatePath={alternatePath} preview={preview}>
-      <section class="container studio-cover" aria-labelledby="hero-title">
-      <div class="studio-hero">
+  <section class="studio-cover hero" aria-labelledby="hero-title" data-enter>
+    <div class="container wrap">
+      <div class="studio-hero hero-text">
         <div class="studio-cover-copy">
-            <h1 id="hero-title">{copy.heading}</h1>
-            <p class="lead">{vi ? "Audit website, đọc codebase mới hoặc dựng landing page trong Codex và Claude Code." : "Audit a website, navigate a new codebase, or build a landing page in Codex and Claude Code."}</p>
-            <div class="actions">
-              <a class="button" href={catalog}>{vi ? "Xem danh mục" : "Browse the catalog"}</a>
-              <a class="text-link" href="/studio/audit-preview.webp">{vi ? "Xem ảnh báo cáo mẫu" : "View a sample report image"}</a>
-            </div>
+          <h1 id="hero-title">{copy.heading}</h1>
+          <p class="lead">{vi ? `${briefs.length} quy trình cho Codex và Claude Code, từ audit website đến đọc codebase và dựng landing page.` : `Explore ${briefs.length} workflows for Codex and Claude Code, including website audits, codebase onboarding, and landing pages.`}</p>
+          <div class="actions">
+            <a class="button" href={catalog}>{vi ? "Xem danh mục" : "Browse skills"}</a>
+            <a class="text-link" href="/studio/audit-preview.webp">{vi ? "Xem ảnh báo cáo mẫu" : "View a sample report image"}</a>
+          </div>
         </div>
         <div class="studio-start">
           <aside class="studio-recipe" aria-labelledby="studio-recipe-title">
             <fieldset class="studio-hosts">
               <legend class="studio-visually-hidden">{vi ? "Chọn môi trường AI" : "Choose an AI host"}</legend>
-              {hosts.map(({ id }, index) => (
-                <input class="studio-visually-hidden" id={`studio-host-${id}`} type="radio" name="studio-host" value={id} checked={index === 0} />
-              ))}
               <div class="studio-host-options">
-                <h2 id="studio-recipe-title">{vi ? "Thử audit" : "Try an audit"}</h2>
+                <p id="studio-recipe-title">{vi ? "Thử audit" : "Try an audit"}</p>
                 <div class="studio-host-labels">
-                  {hosts.map(({ id, label }) => <label for={`studio-host-${id}`}>{label}</label>)}
+                  {hosts.map(({ id, label }, index) => (
+                    <label>
+                      <input type="radio" name="studio-host" value={id} checked={index === 0} />
+                      {label}
+                    </label>
+                  ))}
                 </div>
               </div>
               {hosts.map(({ id, token, guide }) => (
                 <div class={`studio-host-prompt studio-host-prompt-${id}`}>
                   <div class="studio-command">
                     <code><strong>{token}</strong> {auditPrompt}</code>
-                    <button type="button" hidden data-copy-prompt
+                    <button class="button" type="button" hidden data-copy-prompt
                       data-success={vi ? "Đã sao chép" : "Copied"}
                       data-failure={vi ? "Chọn và sao chép prompt trực tiếp." : "Select and copy the prompt directly."}>{vi ? "Sao chép" : "Copy"}</button>
                   </div>
@@ -151,145 +154,155 @@ const briefs = [
               ))}
             </fieldset>
           </aside>
-          <aside class="studio-start-links" aria-labelledby="studio-host-links-title">
-            <h2 id="studio-host-links-title">{vi ? "Cài đặt" : "Setup guides"}</h2>
-            <div class="studio-setup-links">
-              <a href={codex}>Codex</a>
-              <a href={claude}>Claude Code</a>
-            </div>
-          </aside>
         </div>
         <img class="studio-hero-art" src="/studio/3d/hero.webp" width="1600" height="1200" alt="" decoding="async" />
       </div>
-      </section>
+    </div>
+  </section>
 
-      <section class="container studio-briefs" id="briefs" aria-labelledby="studio-briefs-title">
-        <div class="studio-section-intro">
-          <h2 id="studio-briefs-title">Solution Skills</h2>
-          <a class="studio-directory-link" href={catalog}>{vi ? "Xem toàn bộ danh mục" : "Browse the catalog"}</a>
-        </div>
-        <div class="studio-dossiers" id="solutions">
-          {briefs.map((item) => (
-            <details class={`studio-dossier studio-dossier-${item.visual.kind}`} name="studio-brief">
-              <summary aria-labelledby={`studio-brief-${item.visual.kind}`}>
-                <span class="studio-sample-image">
-                  <img src={`/studio/3d/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
-                </span>
-                <span class="studio-sample-heading">
-                  <span id={`studio-brief-${item.visual.kind}`} class="studio-sample-title">{item.name}</span>
-                  <span class="studio-sample-meta">{item.title}</span>
-                </span>
-                <span class="studio-release">{item.release}</span>
-              </summary>
-              <div class="studio-dossier-content">
-                <div>
-                  <blockquote>{item.prompt}</blockquote>
-                  <p>{item.files}</p>
-                  {item.context && <p class="studio-context">{item.context}</p>}
-                  <div class="studio-brief-links">
-                    {item.visual.kind === "deck" && <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/solutions/problem-presentation.yaml">{vi ? "Xem manifest" : "View manifest"}</a>}
-                    <a href={codex + item.anchor} aria-label={`Codex · ${item.name}`}>Codex</a>
-                    <a href={claude + item.anchor} aria-label={`Claude Code · ${item.name}`}>Claude Code</a>
-                    {item.setup && <a href={item.setup} aria-label={`${vi ? "Các bước cài" : "Installation steps"} · ${item.name}`}>{vi ? "Các bước cài" : "Installation steps"}</a>}
-                  </div>
+  <section class="studio-briefs" id="briefs" aria-labelledby="studio-briefs-title">
+    <div class="container wrap studio-section-layout">
+      <div class="studio-section-intro">
+        <h2 id="studio-briefs-title">Solution Skills</h2>
+        <a class="studio-directory-link" href={catalog}>{vi ? "Xem toàn bộ danh mục" : "Browse the catalog"}</a>
+      </div>
+      <div class="studio-dossiers" id="solutions">
+        {briefs.map((item) => (
+          <details class={`studio-dossier studio-dossier-${item.visual.kind}`} name="studio-brief">
+            <summary aria-labelledby={`studio-brief-${item.visual.kind}`}>
+              <span class="studio-sample-heading">
+                <span id={`studio-brief-${item.visual.kind}`} class="studio-sample-title">{item.name}</span>
+                <span class="studio-sample-meta">{item.title}</span>
+              </span>
+              <span class="studio-sample-image">
+                <img src={`/studio/3d/${item.visual.kind}.webp`} width="640" height="640" alt="" loading="lazy" decoding="async" />
+              </span>
+              <span class="studio-release">{item.release}</span>
+            </summary>
+          <div class="studio-dossier-content" role="region" aria-label={vi ? `Ví dụ và hướng dẫn ${item.name}` : `Example and guides for ${item.name}`} tabindex="0">
+              <div>
+                <blockquote>{item.prompt}</blockquote>
+                <p>{item.files}</p>
+                {item.context && <p class="studio-context">{item.context}</p>}
+                <div class="studio-brief-links">
+                  {item.visual.kind === "deck" && <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/solutions/problem-presentation.yaml">{vi ? "Xem manifest" : "View manifest"}</a>}
+                  <a href={codex + item.anchor} aria-label={`Codex · ${item.name}`}>Codex</a>
+                  <a href={claude + item.anchor} aria-label={`Claude Code · ${item.name}`}>Claude Code</a>
+                  {item.setup && <a href={item.setup} aria-label={`${vi ? "Các bước cài" : "Installation steps"} · ${item.name}`}>{vi ? "Các bước cài" : "Installation steps"}</a>}
                 </div>
-                <figure>
-                  <a href={item.visual.file} aria-label={`${vi ? "Xem ảnh gốc" : "View full image"} · ${item.name}`}>
-                    <img src={item.visual.file} width={item.visual.width} height={item.visual.height}
-                      alt={item.visual.alt} loading="lazy" decoding="async" />
-                  </a>
-                  <figcaption>{item.visual.caption}</figcaption>
-                </figure>
               </div>
-            </details>
-          ))}
-        </div>
-      </section>
+              <figure>
+                <a href={item.visual.file} aria-label={`${vi ? "Xem ảnh gốc" : "View full image"} · ${item.name}`}>
+                  <img src={item.visual.file} width={item.visual.width} height={item.visual.height}
+                    alt={item.visual.alt} fetchpriority="low" decoding="async" />
+                </a>
+                <figcaption>{item.visual.caption}</figcaption>
+              </figure>
+            </div>
+          </details>
+        ))}
+      </div>
+      <a class="studio-example studio-deck-example" href="/studio/deck-preview.webp">
+        <img src="/studio/deck-preview.webp" width="1040" height="650" alt={vi ? "Slide mẫu từ Problem Presentation" : "Example slide from Problem Presentation"} decoding="async" />
+      </a>
+    </div>
+  </section>
 
-      <section class="studio-adoption container studio-section" aria-labelledby="studio-adoption-title">
-        <h2 id="studio-adoption-title">{vi ? "Thử với việc đội bạn đang làm" : "Start with work your team already does"}</h2>
-        <ol>
-          <li><strong>{vi ? "Chọn phạm vi vừa đủ" : "Start with a bounded task"}</strong></li>
-          <li><strong>{vi ? "Chốt đầu ra để duyệt" : "Agree on the handoff"}</strong></li>
-          <li><strong>{vi ? "Đọc bằng chứng trước khi áp dụng" : "Review the evidence before using it"}</strong></li>
-        </ol>
-      </section>
-
-      <section class="studio-packages" id="packages" aria-labelledby="studio-packages-title">
-        <div class="container studio-section">
-          <div class="studio-section-intro">
-            <h2 id="studio-packages-title">{vi ? "Chọn phạm vi sử dụng" : "Choose who will use it"}</h2>
-          </div>
+  <section class="studio-adoption" id="packages" aria-labelledby="studio-adoption-title" data-moment="word-highlight">
+    <div class="container wrap studio-section-layout">
+      <h2 id="studio-adoption-title">{vi ? "Gói skill cho cá nhân và đội ngũ" : "Skill packages for individuals and teams"}</h2>
+      <div class="studio-package-layout">
+        <div>
+        <p class="mo-wh__text adoption-statement">{vi ? "Chọn một việc cụ thể, chốt đầu ra cần bàn giao và đối chiếu kết quả với bằng chứng trước khi áp dụng." : "Pick one task, agree on what to hand over, and check the result against the evidence before applying it."}</p>
           <div class="studio-package-table">
-            <article>
+            <article class="card">
               <h3>{vi ? "Gói cá nhân" : "Individual package"}</h3>
               <a href="#install">{vi ? "Chọn hướng dẫn cài" : "Choose an install guide"}</a>
             </article>
-            <article>
+            <article class="card">
               <h3>{vi ? "Gói doanh nghiệp" : "Business package"}</h3>
               <a href={catalog}>{vi ? "Đối chiếu phiên bản và phạm vi" : "Compare versions and scope"}</a>
             </article>
           </div>
           <p class="studio-order-status packages-note">{vi ? "Giá và kênh đặt mua chưa công bố." : "Pricing and ordering details are pending."}</p>
+          <div class="studio-install integration-section" id="install" aria-labelledby="studio-install-title">
+            <h3 id="studio-install-title">{vi ? "Cài skill cho Codex và Claude Code" : "Install skills for Codex and Claude Code"}</h3>
+            <div class="studio-install-links">
+              <a class="button" href={codex}>{vi ? "Cài cho Codex" : "Install for Codex"}</a>
+              <a class="button" href={claude}>{vi ? "Cài cho Claude Code" : "Install for Claude Code"}</a>
+            </div>
+          </div>
         </div>
-      </section>
-      <section class="container studio-section studio-install integration-section" id="install" aria-labelledby="studio-install-title">
-        <h2 id="studio-install-title">{vi ? "Cài đặt và chạy lần đầu" : "Install in the host you use"}</h2>
-        <div class="studio-install-links">
-          <a class="button" href={codex}>{vi ? "Cài cho Codex" : "Install for Codex"}</a>
-          <a class="button" href={claude}>{vi ? "Cài cho Claude Code" : "Install for Claude Code"}</a>
-        </div>
-      </section>
-      <section id="try-it" class="container studio-section learning-grid" aria-labelledby="try-title">
+        <img class="studio-section-image" src="/studio/3d/landing.webp" width="640" height="640" alt="" decoding="async" />
+      </div>
+    </div>
+  </section>
+  <section id="try-it" aria-labelledby="try-title">
+    <div class="container wrap studio-section-layout">
+      <h2 id="try-title">{vi ? "Prompt Codebase Onboarding" : "Codebase Onboarding prompt"}</h2>
+      <div class="learning-grid">
         <div class="learning-info" id="how-it-works">
-          <h3 id="try-title">{vi ? "Thử Codebase Onboarding" : "Try Codebase Onboarding"}</h3>
           <p>{vi ? "Cũng có: Problem Presentation 0.1.0 (bản đánh giá)." : "Also available: Problem Presentation 0.1.0 (evaluation)."}</p>
           <WorkflowDiagram locale={locale} />
+          <a class="studio-example learning-example" href="/studio/codebase-preview.webp">
+            <img class="studio-section-image" src="/studio/codebase-preview.webp" width="1024" height="560" alt={vi ? "Bản đồ minh họa luồng đơn hàng và đường dẫn mã nguồn" : "Example order-flow map with source file paths"} decoding="async" />
+          </a>
         </div>
         <PromptPicker locale={locale} />
-      </section>
+      </div>
+    </div>
+  </section>
 
-    <section class="setup-band" aria-labelledby="setup-title">
-      <div class="container studio-section">
-        <header class="studio-section-intro">
-          <h2 id="setup-title">{vi ? "Hướng dẫn theo từng skill" : "Setup and evidence by skill"}</h2>
+  <section class="setup-band" aria-labelledby="setup-title">
+    <div class="container wrap studio-section-layout">
+      <header class="studio-section-intro studio-package-layout">
+        <div>
+          <h2 id="setup-title">{vi ? "Tài liệu Content Search Audit và Enterprise Landing Page" : "Guides for Content Search Audit and Enterprise Landing Page"}</h2>
           <p><a class="text-link" href="#content-audit-setup">{vi ? "Cài pilot audit" : "Audit pilot setup"}</a></p>
-        </header>
-        <details class="setup-disclosure">
-          <summary>{vi ? "Content Search Audit. Cài đặt và pilot" : "Content Search Audit. Setup and pilot"}</summary>
-          <AuditPilotSetup locale={locale} />
-        </details>
-        <details class="setup-disclosure">
-          <summary>{vi ? "Content Search Audit. Nguồn và kiểm chứng" : "Content Search Audit. Sources and verification"}</summary>
-          <ContentAuditEvidence locale={locale} />
-        </details>
-        <details class="setup-disclosure">
-          <summary>{vi ? "Enterprise Landing Page. Cài đặt và prompt" : "Enterprise Landing Page. Setup and prompts"}</summary>
-          <EnterpriseLandingSetup locale={locale} />
-        </details>
-        <aside class="design-practice" aria-label={vi ? "Quy trình thiết kế đề xuất" : "Recommended design practice"}>
-          <p><strong>Taste Skill + Impeccable</strong> <span>{vi ? "· Quy trình đề xuất" : "· Recommended practice"}</span></p>
-          <p>{vi ? "Dùng Taste Skill để định hướng thị giác và Impeccable để rà soát thiết kế. Cặp này chưa là Solution Skill riêng." : "Use Taste Skill for art direction and Impeccable for design review. The pair is not a Solution Skill on its own."}</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="container studio-section security-section" id="security" aria-labelledby="security-title">
-      <header class="studio-section-intro">
-        <h2 id="security-title">{vi ? "Nguồn bảo mật công khai" : "Public security sources"}</h2>
-        <p class="security-footnote">{vi ? "Chưa có security Solution Skill để cài từ NKSkills." : "NKSkills has no installable security Solution Skill yet."} <a href={catalog + "#security-upstreams"}>{vi ? "Xem nguồn và giấy phép" : "View sources and licenses"}</a></p>
+        </div>
+        <a class="studio-example" href="/studio/audit-preview.webp">
+          <img class="studio-section-image" src="/studio/audit-preview.webp" width="1200" height="750" alt={vi ? "Ảnh báo cáo Content Search Audit trên dữ liệu giả lập" : "Content Search Audit report on synthetic data"} decoding="async" />
+        </a>
       </header>
-      <div class="security-grid">
-        {securityUpstreams.map((item) => (
-          <article class="security-card">
-            <h3>{item.id}</h3>
-            <p class="security-provider">{item.provider}. {vi ? "Upstream đang theo dõi" : "Tracked upstream"}</p>
-            <a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`}>{vi ? "Xem nguồn đã khóa phiên bản" : "View pinned source"}</a>
-          </article>
-        ))}
-      </div>
-    </section>
+      <details class="setup-disclosure" name="skill-setup">
+        <summary>{vi ? "Content Search Audit. Cài đặt và pilot" : "Content Search Audit. Setup and pilot"}</summary>
+        <AuditPilotSetup locale={locale} />
+      </details>
+      <details class="setup-disclosure" name="skill-setup">
+        <summary>{vi ? "Content Search Audit. Nguồn và kiểm chứng" : "Content Search Audit. Sources and verification"}</summary>
+        <ContentAuditEvidence locale={locale} />
+      </details>
+      <details class="setup-disclosure" name="skill-setup">
+        <summary>{vi ? "Enterprise Landing Page. Cài đặt và prompt" : "Enterprise Landing Page. Setup and prompts"}</summary>
+        <EnterpriseLandingSetup locale={locale} />
+      </details>
+      <aside class="design-practice" aria-label={vi ? "Quy trình thiết kế đề xuất" : "Recommended design practice"}>
+        <p><strong>Taste Skill + Impeccable</strong> <span>{vi ? "· Quy trình đề xuất" : "· Recommended practice"}</span></p>
+        <p>{vi ? "Dùng Taste Skill để định hướng thị giác và Impeccable để rà soát thiết kế. Cặp này chưa là Solution Skill riêng." : "Use Taste Skill for art direction and Impeccable for design review. The pair is not a Solution Skill on its own."}</p>
+      </aside>
+    </div>
+  </section>
 
-    <script is:inline src="/scripts/studio-prompt.js" defer></script>
-    <script is:inline src="/scripts/open-setup.js" defer></script>
+  <div slot="closing" class="security-section" id="security" aria-labelledby="security-title">
+    <header class="studio-section-intro">
+      <h2 id="security-title">{vi ? "Mã nguồn và giấy phép bảo mật" : "Security source code and licenses"}</h2>
+      <p class="security-footnote">{vi ? "Chưa có security Solution Skill để cài từ NKSkills." : "NKSkills has no installable security Solution Skill yet."}</p>
+    </header>
+    <div class="security-grid">
+      {securityUpstreams.map((item) => (
+        <article class="security-card">
+          <h3>{item.id}</h3>
+          <p class="security-provider">{item.provider}. {vi ? "Upstream đang theo dõi" : "Tracked upstream"}</p>
+          <p class="security-summary">{vi ? item.vi : item.en}</p>
+          <a href={`${item.repository.replace(/\.git$/, "")}/tree/${item.revision}/${item.skillPath}`}
+            aria-label={vi ? `Mã nguồn đã khóa của ${item.id}` : `Pinned source for ${item.id}`}>{vi ? "Mã nguồn" : "Source"}</a>
+        </article>
+      ))}
+    </div>
+    <a class="button" href={catalog + "#security-upstreams"}>{vi ? "Xem nguồn và giấy phép" : "View sources and licenses"}</a>
+  </div>
+
+  <script is:inline src="/scripts/studio-prompt.js" defer></script>
+  <script is:inline src="/scripts/open-setup.js" defer></script>
+  <script is:inline type="module" src="/assets/moments/moments.js"></script>
 </Base>

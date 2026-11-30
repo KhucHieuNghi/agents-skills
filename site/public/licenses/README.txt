@@ -1,4 +1,4 @@
-NKSkills site font notices
+NKSkills site asset notices
 
 Fraunces is by The Fraunces Project Authors and is licensed under
 SIL Open Font License 1.1. Full notice: fraunces-OFL.txt
@@ -11,4 +11,7 @@ Full notice: ibm-plex-mono-OFL.txt
 
 Inter is licensed under SIL Open Font License 1.1.
 Full notice: inter-OFL.txt
+
+The word-highlight moment and its runtime are from Taste Skill by Leonxlnx.
+Full notice: design-taste-frontend.txt
 

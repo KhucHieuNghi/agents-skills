@@ -43,7 +43,7 @@ test("standalone landing switches language and opens briefs with the keyboard", 
     .click();
   await page.waitForURL(/\/en\/studio\/$/, { waitUntil: "load" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "the work at hand",
+    "Workflows for Codex and Claude Code",
   );
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(

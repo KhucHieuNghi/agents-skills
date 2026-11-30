@@ -45,12 +45,13 @@ const image = seo ? `${new URL(seo.canonical).origin}/brand/og-${locale}.png` : 
     <meta property="og:image" content={image} />
     {seo && <meta property="og:url" content={seo.canonical} />}
     <title>{title}</title>
+    {isHome && <script is:inline src="/scripts/studio-enter.js"></script>}
     <slot name="head" />
   </head>
   <body class:list={{ studio: isHome }}>
-    <a class="skip-link" href="#main-content">{isVietnamese ? "Đến nội dung chính" : "Skip to content"}</a>
-    <header class="site-header">
-      <div class="container header-inner">
+    <header class:list={["site-header", { nav: isHome }]}>
+      <a class="skip-link" href="#main-content">{isVietnamese ? "Đến nội dung chính" : "Skip to content"}</a>
+      <div class:list={["container", "header-inner", { wrap: isHome }]}>
         <a class="brand" href={home} aria-label={isVietnamese ? "Trang chủ NKSkills" : "NKSkills home"}>
           <img src="/brand/nkskills-mark.svg" width="42" height="42" alt="" />
           <span>NKSkills</span>
@@ -64,20 +65,23 @@ const image = seo ? `${new URL(seo.canonical).origin}/brand/og-${locale}.png` : 
       </div>
     </header>
     <main id="main-content"><slot /></main>
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <strong>NKSkills</strong><br />
-          {isVietnamese ? "Skill workflow có phiên bản cho Codex và Claude Code." : "Versioned skill workflows for Codex and Claude Code."}
-        </div>
-        <div class="footer-links">
-          <a href={catalog}>{isVietnamese ? "Danh mục" : "Catalog"}</a>
-          <a href={solutionsLink}>{isVietnamese ? "Giải pháp" : "Solutions"}</a>
-          <a href={isHome ? "#packages" : `${home}#packages`}>{isVietnamese ? "Xem gói" : "View packages"}</a>
-          <a href="https://github.com/KhucHieuNghi/agents-skills">GitHub</a>
-          <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/releases/1.1.0.md">{isVietnamese ? "Bản phát hành" : "Release record"}</a>
-          <a href="/licenses/README.txt">{isVietnamese ? "Giấy phép font" : "Font licenses"}</a>
-          <a href={otherPath} lang={otherLocale}>{isVietnamese ? "English" : "Tiếng Việt"}</a>
+    <footer class:list={["site-footer", { closing: isHome }]}>
+      <div class:list={["container", { wrap: isHome, "closing-content": isHome }]}>
+        <slot name="closing" />
+        <div class="footer-inner">
+          <div>
+            <strong>NKSkills</strong><br />
+            {isVietnamese ? "Skill workflow có phiên bản cho Codex và Claude Code." : "Versioned skill workflows for Codex and Claude Code."}
+          </div>
+          <div class="footer-links">
+            <a href={catalog}>{isVietnamese ? "Danh mục" : "Catalog"}</a>
+            <a href={solutionsLink}>{isVietnamese ? "Giải pháp" : "Solutions"}</a>
+            <a href={isHome ? "#packages" : `${home}#packages`}>{isVietnamese ? "Xem gói" : "View packages"}</a>
+            <a href="https://github.com/KhucHieuNghi/agents-skills">GitHub</a>
+            <a href="https://github.com/KhucHieuNghi/agents-skills/blob/main/docs/releases/1.1.0.md">{isVietnamese ? "Bản phát hành" : "Release record"}</a>
+            <a href="/licenses/README.txt">{isVietnamese ? "Giấy phép font" : "Font licenses"}</a>
+            <a href={otherPath} lang={otherLocale}>{isVietnamese ? "English" : "Tiếng Việt"}</a>
+          </div>
         </div>
       </div>
     </footer>

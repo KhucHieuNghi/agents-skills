@@ -8,7 +8,7 @@ export const metadata: Record<Locale, Record<PageKind, Metadata>> = {
       title: "NKSkills | Workflows for Codex and Claude Code",
       description:
         "Choose an AI skill for yourself or your team. Browse example briefs, deliverables, and setup for Codex and Claude Code.",
-      heading: "Find a skill for the work at hand.",
+      heading: "Workflows for Codex and Claude Code",
     },
     catalog: {
       title: "Skill catalog | NKSkills",

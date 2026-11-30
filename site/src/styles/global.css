@@ -100,8 +100,7 @@ button:disabled {
 }
 
 .container,
-.header-inner,
-.footer-inner {
+.header-inner {
   width: min(var(--shell-width), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
 }
@@ -177,6 +176,9 @@ button:disabled {
 }
 
 .footer-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--ink-soft);
   text-decoration: none;
 }
@@ -289,6 +291,16 @@ button:disabled {
 }
 
 @media (max-width: 640px) {
+  .site-header .brand,
+  .site-nav .language-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .site-nav .language-link {
+    justify-content: center;
+  }
+
   .site-nav .nav-optional:not(.nav-catalog) {
     display: none;
   }

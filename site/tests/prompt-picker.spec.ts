@@ -8,6 +8,7 @@ test("selected locale and host always match the visible copied prompt", async ({
   await page.getByRole("button", { name: "Claude Code", exact: true }).click();
   await page.getByRole("button", { name: "Tiếng Việt", exact: true }).click();
   const prompt = page.getByLabel("Selected prompt");
+  await expect(prompt).toBeVisible();
   await expect(prompt).toHaveValue(/\/codebase-onboarding-c4/);
   await expect(prompt).toHaveValue(/Tôi muốn hiểu repository/);
   await page.getByRole("button", { name: "Codex", exact: true }).click();

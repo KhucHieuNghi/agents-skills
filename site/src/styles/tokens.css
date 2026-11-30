@@ -6,7 +6,7 @@
   --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-code: ui-monospace, monospace;
   --ink: #0a0a0a;
-  --ink-soft: #626262;
+  --ink-soft: #535353;
   --focus-color: #686868;
   --image-surface: #eeeeee;
   --canvas: #ffffff;
@@ -49,13 +49,13 @@
   --shell-width: 760px;
   --page-width: 760px;
   --wide-width: 760px;
-  --gutter: 1.5rem;
+  --gutter: 24px;
   --control-height: 3rem;
 }
 
 @media (max-width: 640px) {
   :root {
-    --gutter: 1rem;
+    --gutter: 16px;
     --control-height: 3rem;
   }
 }
